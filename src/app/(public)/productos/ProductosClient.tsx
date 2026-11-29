@@ -38,7 +38,7 @@ export default function ProductosClient({ products = [] }: { products?: Product[
     return (
         <div className="min-h-screen">
             {/* Header / Hero Section */}
-            <section className="relative h-[48vh] min-h-[380px] flex items-center justify-center overflow-hidden">
+            <section className="relative h-[50vh] min-h-[380px] flex items-center justify-center overflow-hidden">
                 <Image
                     src="/images/headers/products.webp"
                     alt="Colección ConhdeHelena"
@@ -46,8 +46,8 @@ export default function ProductosClient({ products = [] }: { products?: Product[
                     className="object-cover scale-105"
                     priority
                 />
-                <div className="absolute inset-0 bg-black/50 backdrop-blur-[1px]" />
-                <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-background" />
+                <div className="absolute inset-0 bg-black/20" />
+                <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/35 to-background" />
 
                 <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
                     <motion.div
@@ -55,12 +55,12 @@ export default function ProductosClient({ products = [] }: { products?: Product[
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.8 }}
                     >
-                        <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase text-primary mb-6 border border-white/10">
+                        <div className="inline-flex items-center gap-2 bg-white/90 backdrop-blur-md px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase text-primary mb-6 border border-white/20 shadow-sm">
                             <Sparkles className="w-3.5 h-3.5" />
                             <span>Taller de Artesanía · Sevilla</span>
                         </div>
                         <h1 className="font-serif text-5xl md:text-7xl font-bold mb-6 drop-shadow-lg">
-                            Nuestra <span className="italic font-light text-primary">Colección</span>
+                            Nuestra <span className="italic font-light text-brand">Colección</span>
                         </h1>
                         <p className="text-white/90 max-w-2xl mx-auto text-lg md:text-xl font-light leading-relaxed drop-shadow-md">
                             Piezas creadas con paciencia y herramientas de precisión. No hacemos dos piezas iguales, porque no hay dos historias iguales.

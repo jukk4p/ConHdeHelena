@@ -288,7 +288,7 @@ export default function OrderModal({ product, isOpen, onClose }: OrderModalProps
                                     )}
                                 </motion.button>
                                 <p className="text-center text-xs text-foreground/30 mt-3">
-                                    Te redirigiremos a WhatsApp con el pedido listo para enviar
+                                    Te redirigiremos a WhatsApp con el pedido listo para enviar. Te confirmaremos los detalles y te pasaremos los datos de Bizum o transferencia para el pago.
                                 </p>
                             </div>
                         </div>

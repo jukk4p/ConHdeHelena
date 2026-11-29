@@ -77,7 +77,7 @@ export default function PoliticaPrivacidadPage() {
                             <li>Solicitar la limitación u oposición a su tratamiento.</li>
                         </ul>
                         <p>
-                            Para ejercer cualquiera de estos derechos, podés escribirnos adjuntando copia de tu DNI o documento equivalente al email <strong>hola@conhdehelena.es</strong>.
+                            Para ejercer cualquiera de estos derechos, puedes escribirnos adjuntando copia de tu DNI o documento equivalente al email <strong>hola@conhdehelena.es</strong>.
                         </p>
                     </section>
                 </div>

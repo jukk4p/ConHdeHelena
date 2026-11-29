@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowLeft, ShoppingBag, Heart, Share2, Check } from "lucide-react";
+import { ArrowLeft, ShoppingBag, MessageCircle, Heart, Share2, Check } from "lucide-react";
 import OrderModal from "@/components/shop/OrderModal";
 
 interface Product {
@@ -101,7 +101,11 @@ export default function ProductDetailClient({ product }: { product: Product }) {
                                 onClick={() => setIsOrderOpen(true)}
                                 className="flex-1 bg-foreground text-background px-8 py-4 rounded-full text-center text-lg font-bold hover:bg-primary transition-all duration-300 shadow-xl shadow-foreground/5 flex items-center justify-center space-x-3 cursor-pointer"
                             >
-                                <ShoppingBag className="w-5 h-5" />
+                                {hasFixedPrice ? (
+                                    <ShoppingBag className="w-5 h-5" />
+                                ) : (
+                                    <MessageCircle className="w-5 h-5" />
+                                )}
                                 <span>{hasFixedPrice ? "Pedir por WhatsApp" : "Solicitar presupuesto"}</span>
                             </button>
                             <div className="flex gap-4">

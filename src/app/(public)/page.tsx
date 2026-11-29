@@ -6,7 +6,16 @@ export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: "Regalos Personalizados en Sevilla | ConhdeHelena",
-  description: "Descubre regalos únicos, artesanales y personalizados en nuestro taller de Sevilla. Transformamos tus ideas en momentos inolvidables.",
+  description: "Creamos regalos personalizados hechos a mano en Sevilla: cajas de recuerdos, detalles para eventos, nacimientos y piezas únicas. Envíos a toda España.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "Regalos Personalizados en Sevilla | ConhdeHelena",
+    description: "Creamos regalos personalizados hechos a mano en Sevilla: cajas de recuerdos, detalles para eventos, nacimientos y piezas únicas. Envíos a toda España.",
+    url: "/",
+    siteName: "ConhdeHelena",
+    locale: "es_ES",
+    type: "website",
+  },
 };
 
 const FALLBACK_FEATURED = [

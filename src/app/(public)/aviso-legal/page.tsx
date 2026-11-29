@@ -23,7 +23,7 @@ export default function AvisoLegalPage() {
                         <ul className="list-disc pl-6 space-y-1">
                             <li><strong>Denominación Social:</strong> Iván González Ufano (Marca comercial: ConhdeHelena)</li>
                             <li><strong>NIF/CIF:</strong> 45809360F</li>
-                            <li><strong>Domicilio Social:</strong> Sevilla, España</li>
+                            <li><strong>Domicilio Social:</strong> Sevilla, España <span className="text-foreground/50 text-sm">[COMPLETAR DIRECCIÓN COMPLETA: Calle, número, CP, Sevilla]</span></li>
                             <li><strong>Email de contacto:</strong> hola@conhdehelena.es</li>
                             <li><strong>Teléfono de contacto:</strong> +34 678 973 988</li>
                         </ul>
@@ -49,7 +49,7 @@ export default function AvisoLegalPage() {
                     <section className="space-y-3">
                         <h2 className="font-serif text-2xl font-semibold text-foreground">4. Enlaces</h2>
                         <p>
-                            En el caso de que en este sitio web se dispusiesen enlaces o hipervínculos hacía otros sitios de Internet, el titular no ejercerá ningún tipo de control sobre dichos sitios y contenidos. En ningún caso asumirá responsabilidad alguna por los contenidos de algún enlace perteneciente a un sitio web ajeno.
+                            En el caso de que en este sitio web se dispusiesen enlaces o hipervínculos hacia otros sitios de Internet, el titular no ejercerá ningún tipo de control sobre dichos sitios y contenidos. En ningún caso asumirá responsabilidad alguna por los contenidos de algún enlace perteneciente a un sitio web ajeno.
                         </p>
                     </section>
 

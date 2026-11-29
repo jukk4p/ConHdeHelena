@@ -1,8 +1,17 @@
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Nuestro Taller Artesanal en Sevilla | ConhdeHelena",
-  description: "Conoce la historia detrás de ConhdeHelena. Diseño digital y acabado a mano desde nuestro taller en Sevilla para crear piezas inolvidables.",
+  title: "Sobre Nosotros: Taller Artesanal en Sevilla | ConhdeHelena",
+  description: "Conoce la historia detrás de ConhdeHelena. Unimos diseño de precisión y trabajo manual en Sevilla para convertir tus recuerdos en regalos eternos.",
+  alternates: { canonical: "/nosotros" },
+  openGraph: {
+    title: "Sobre Nosotros: Taller Artesanal en Sevilla | ConhdeHelena",
+    description: "Conoce la historia detrás de ConhdeHelena. Unimos diseño de precisión y trabajo manual en Sevilla para convertir tus recuerdos en regalos eternos.",
+    url: "/nosotros",
+    siteName: "ConhdeHelena",
+    locale: "es_ES",
+    type: "website",
+  },
 };
 
 export default function NosotrosLayout({

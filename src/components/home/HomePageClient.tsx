@@ -65,12 +65,11 @@ export default function HomePageClient({ featuredProducts = [] }: { featuredProd
 
                     <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight text-foreground leading-[1.1]">
                         El arte de crear <br />
-                        <span className="text-primary italic font-light">magia</span> en cada detalle.
+                        <span className="text-primary italic font-light">magia</span> en cada detalle
                     </h1>
 
                     <p className="text-lg md:text-xl text-foreground/70 max-w-2xl mx-auto font-light leading-relaxed">
-                        Transformamos tus ideas y recuerdos en piezas únicas.
-                        Diseño artesanal cuidado para los momentos que importan.
+                        Transformamos tus ideas en regalos personalizados, cajas de recuerdos y detalles únicos para eventos. Artesanía hecha con calma desde Sevilla.
                     </p>
 
                     <div className="flex flex-col sm:flex-row items-center justify-center pt-8 space-y-4 sm:space-y-0 sm:space-x-6">
@@ -113,6 +112,42 @@ export default function HomePageClient({ featuredProducts = [] }: { featuredProd
                         >
                             Un proceso cuidado donde cada decisión importa, para lograr un resultado perfecto.
                         </motion.p>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-20">
+                        {[
+                            {
+                                title: "Damos forma a tu idea",
+                                desc: "Escuchamos lo que tienes en mente y lo proyectamos en nuestro programa de diseño.",
+                            },
+                            {
+                                title: "El detalle hecho realidad",
+                                desc: "Pasamos el diseño a nuestras máquinas de precisión para trabajar sobre madera o materiales especiales.",
+                            },
+                            {
+                                title: "Cuidamos el acabado",
+                                desc: "Repasamos cada borde y preparamos un empaquetado bonito para que el regalo sea especial desde que se recibe.",
+                            },
+                        ].map((step, idx) => (
+                            <motion.div
+                                key={step.title}
+                                initial={{ opacity: 0, y: 20 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ duration: 0.6, delay: idx * 0.1 }}
+                                className="text-center md:text-left"
+                            >
+                                <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-primary/10 text-primary font-serif font-bold mb-4">
+                                    {idx + 1}
+                                </span>
+                                <h3 className="font-serif text-xl font-bold text-foreground mb-2">
+                                    {step.title}
+                                </h3>
+                                <p className="text-foreground/70 font-light leading-relaxed">
+                                    {step.desc}
+                                </p>
+                            </motion.div>
+                        ))}
                     </div>
 
                     <motion.div
@@ -200,51 +235,86 @@ export default function HomePageClient({ featuredProducts = [] }: { featuredProd
                                 Entregado
                                 <br /><span className="text-primary italic font-light">con cariño</span>
                             </motion.h2>
-                            <div className="hidden sm:flex items-center space-x-3">
-                                <button
-                                    type="button"
-                                    onClick={() => scrollGallery("left")}
-                                    aria-label="Anterior"
-                                    className="w-12 h-12 rounded-full border border-foreground/10 flex items-center justify-center hover:bg-foreground/5 transition-colors"
-                                >
-                                    <ArrowLeft className="w-5 h-5" />
-                                </button>
-                                <button
-                                    type="button"
-                                    onClick={() => scrollGallery("right")}
-                                    aria-label="Siguiente"
-                                    className="w-12 h-12 rounded-full border border-foreground/10 flex items-center justify-center hover:bg-foreground/5 transition-colors"
-                                >
-                                    <ArrowRight className="w-5 h-5" />
-                                </button>
-                            </div>
+                            {DELIVERED_GALLERY.length > 1 && (
+                                <div className="hidden sm:flex items-center space-x-3">
+                                    <button
+                                        type="button"
+                                        onClick={() => scrollGallery("left")}
+                                        aria-label="Anterior"
+                                        className="w-12 h-12 rounded-full border border-foreground/10 flex items-center justify-center hover:bg-foreground/5 transition-colors"
+                                    >
+                                        <ArrowLeft className="w-5 h-5" />
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => scrollGallery("right")}
+                                        aria-label="Siguiente"
+                                        className="w-12 h-12 rounded-full border border-foreground/10 flex items-center justify-center hover:bg-foreground/5 transition-colors"
+                                    >
+                                        <ArrowRight className="w-5 h-5" />
+                                    </button>
+                                </div>
+                            )}
                         </div>
 
-                        <div
-                            ref={galleryScrollRef}
-                            className="flex gap-6 overflow-x-auto snap-x snap-mandatory scrollbar-none -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8"
-                        >
-                            {DELIVERED_GALLERY.map((photo, index) => (
-                                <motion.div
-                                    key={photo.src}
-                                    initial={{ opacity: 0, y: 20 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{ once: true }}
-                                    transition={{ duration: 0.6, delay: index * 0.05 }}
-                                    className="snap-start shrink-0 w-[75%] sm:w-[40%] lg:w-[28%]"
-                                >
-                                    <div className="aspect-[4/5] bg-foreground/5 rounded-2xl overflow-hidden relative">
+                        {DELIVERED_GALLERY.length === 1 ? (
+                            <motion.div
+                                initial={{ opacity: 0, y: 30 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ duration: 0.8 }}
+                                className="grid grid-cols-1 lg:grid-cols-5 gap-10 lg:gap-16 items-center"
+                            >
+                                <div className="lg:col-span-3">
+                                    <div className="aspect-[5/3] bg-foreground/5 rounded-[2rem] overflow-hidden relative shadow-xl">
                                         <Image
-                                            src={photo.src}
-                                            alt={photo.alt}
+                                            src={DELIVERED_GALLERY[0].src}
+                                            alt={DELIVERED_GALLERY[0].alt}
                                             fill
-                                            sizes="(max-width: 768px) 75vw, (max-width: 1024px) 40vw, 28vw"
+                                            sizes="(max-width: 1024px) 100vw, 60vw"
                                             className="object-cover"
                                         />
                                     </div>
-                                </motion.div>
-                            ))}
-                        </div>
+                                </div>
+                                <div className="lg:col-span-2 space-y-4 text-center lg:text-left">
+                                    <span className="text-primary font-semibold text-xs uppercase tracking-[0.2em]">
+                                        Pieza entregada
+                                    </span>
+                                    <h3 className="font-serif text-2xl md:text-3xl font-bold text-foreground">
+                                        Bolas de Navidad personalizadas
+                                    </h3>
+                                    <p className="text-foreground/70 font-light leading-relaxed">
+                                        Para Adrián y Darío: una bola de cristal con nieve y copos dorados por cada nombre, para guardar su primera Navidad.
+                                    </p>
+                                </div>
+                            </motion.div>
+                        ) : (
+                            <div
+                                ref={galleryScrollRef}
+                                className="flex gap-6 overflow-x-auto snap-x snap-mandatory scrollbar-none -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8"
+                            >
+                                {DELIVERED_GALLERY.map((photo, index) => (
+                                    <motion.div
+                                        key={photo.src}
+                                        initial={{ opacity: 0, y: 20 }}
+                                        whileInView={{ opacity: 1, y: 0 }}
+                                        viewport={{ once: true }}
+                                        transition={{ duration: 0.6, delay: index * 0.05 }}
+                                        className="snap-start shrink-0 w-[75%] sm:w-[45%] lg:w-[31%]"
+                                    >
+                                        <div className="aspect-[4/3] bg-foreground/5 rounded-2xl overflow-hidden relative">
+                                            <Image
+                                                src={photo.src}
+                                                alt={photo.alt}
+                                                fill
+                                                sizes="(max-width: 768px) 75vw, (max-width: 1024px) 45vw, 31vw"
+                                                className="object-cover"
+                                            />
+                                        </div>
+                                    </motion.div>
+                                ))}
+                            </div>
+                        )}
                     </div>
                 </section>
             )}
@@ -256,7 +326,7 @@ export default function HomePageClient({ featuredProducts = [] }: { featuredProd
                         Hagamos algo <span className="italic text-brand font-light">especial</span>
                     </h2>
                     <p className="text-background/70 max-w-2xl mx-auto mb-12 text-lg">
-                        Si tienes una idea en mente o quieres que diseñemos algo desde cero para esa persona especial.
+                        Si tienes una idea en mente o quieres que diseñemos algo desde cero para esa persona especial, escríbenos y lo hacemos realidad.
                     </p>
                     <Link
                         href="/contacto"

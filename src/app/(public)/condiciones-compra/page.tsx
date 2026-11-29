@@ -27,6 +27,9 @@ export default function CondicionesCompraPage() {
                             <li><strong>Bizum:</strong> Pago rápido y seguro a través de tu teléfono móvil al número indicado al finalizar la orden.</li>
                             <li><strong>Transferencia Bancaria:</strong> Recibirás los datos de nuestra cuenta por correo electrónico o WhatsApp al confirmar el pedido.</li>
                         </ul>
+                        <p>
+                            El proceso de diseño y fabricación comenzará una vez recibido el comprobante o la confirmación del pago.
+                        </p>
                     </section>
 
                     <section className="space-y-3">
@@ -44,14 +47,14 @@ export default function CondicionesCompraPage() {
                     <section className="space-y-3">
                         <h2 className="font-serif text-2xl font-semibold text-foreground">3. Derecho de Desistimiento y Devoluciones</h2>
                         <p>
-                            Queremos que estés completamente feliz con tu compra. No obstante, de acuerdo con la legislación vigente en España (Real Decreto Legislativo 1/2007 de Defensa de Consumidores), debés tener en cuenta las siguientes excepciones:
+                            Queremos que estés completamente feliz con tu compra. No obstante, de acuerdo con la legislación vigente en España (Real Decreto Legislativo 1/2007 de Defensa de Consumidores), debes tener en cuenta las siguientes excepciones:
                         </p>
                         <ul className="list-disc pl-6 space-y-2">
                             <li>
                                 <strong>Productos Personalizados:</strong> El derecho de desistimiento <strong>no se aplica</strong> a productos confeccionados conforme a tus especificaciones o claramente personalizados (artículo 103.c de la Ley de Consumidores). Una vez iniciado el proceso de grabado o fabricación de tu diseño personalizado, no se admiten cancelaciones ni devoluciones salvo que presenten un defecto de fabricación o rotura durante el transporte.
                             </li>
                             <li>
-                                <strong>Productos No Personalizados:</strong> Disponés de un plazo de <strong>14 días naturales</strong> desde la recepción del artículo para solicitar su devolución. En este caso, el producto debe estar en perfectas condiciones y en su embalaje original.
+                                <strong>Productos No Personalizados:</strong> Dispones de un plazo de <strong>14 días naturales</strong> desde la recepción del artículo para solicitar su devolución. En este caso, el producto debe estar en perfectas condiciones y en su embalaje original.
                             </li>
                             <li>
                                 <strong>Costes de devolución:</strong> Los costes de envío asociados a la devolución de productos no personalizados correrán a cargo del cliente.
@@ -62,7 +65,7 @@ export default function CondicionesCompraPage() {
                     <section className="space-y-3">
                         <h2 className="font-serif text-2xl font-semibold text-foreground">4. Garantía ante Roturas de Transporte</h2>
                         <p>
-                            Si tu paquete llega dañado o roto debido al transporte, debés notificárnoslo dentro de las **24 horas siguientes a la recepción** adjuntando fotos del estado del embalaje y del producto a **hola@conhdehelena.es** o a nuestro WhatsApp (+34 678 973 988) para que podamos gestionar una reposición sin coste alguno para vos a la mayor brevedad.
+                            Si tu paquete llega dañado o roto debido al transporte, debes notificárnoslo dentro de las <strong>24 horas siguientes a la recepción</strong> adjuntando fotos del estado del embalaje y del producto a <strong>hola@conhdehelena.es</strong> o a nuestro WhatsApp (+34 678 973 988) para que podamos gestionar una reposición sin coste alguno para ti a la mayor brevedad.
                         </p>
                     </section>
 

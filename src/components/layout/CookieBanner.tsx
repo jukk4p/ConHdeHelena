@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { Cookie, X } from "lucide-react";
 
@@ -60,11 +61,17 @@ export default function CookieBanner() {
 
                     {/* Body */}
                     <p className="text-sm text-foreground/70 leading-relaxed font-light">
-                        Usamos cookies propias y de terceros para analizar el tráfico, personalizar el contenido y mejorar tu experiencia en nuestra tienda de regalos artesanales. Podés aceptar todas las cookies o configurar tus preferencias.
+                        Usamos cookies propias y de terceros para analizar el tráfico, personalizar el contenido y mejorar tu experiencia en nuestra tienda de regalos artesanales. Puedes aceptar todas las cookies o configurar tus preferencias.
                     </p>
 
                     {/* Actions */}
-                    <div className="flex items-center gap-3 justify-end mt-2">
+                    <div className="flex items-center flex-wrap gap-3 justify-end mt-2">
+                        <Link
+                            href="/politica-cookies"
+                            className="px-4 py-2.5 rounded-xl text-xs font-semibold text-foreground/60 hover:text-foreground hover:bg-foreground/5 transition-all duration-300"
+                        >
+                            Configurar
+                        </Link>
                         <button
                             onClick={handleDecline}
                             className="px-4 py-2.5 rounded-xl text-xs font-semibold text-foreground/60 hover:text-foreground hover:bg-foreground/5 transition-all duration-300"

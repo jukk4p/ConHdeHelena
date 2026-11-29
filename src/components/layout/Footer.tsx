@@ -53,6 +53,11 @@ export default function Footer() {
                                     Sobre Nosotros
                                 </Link>
                             </li>
+                            <li>
+                                <Link href="/contacto" className="text-sm text-foreground/70 hover:text-primary transition-colors">
+                                    Hablemos
+                                </Link>
+                            </li>
                         </ul>
                     </div>
 

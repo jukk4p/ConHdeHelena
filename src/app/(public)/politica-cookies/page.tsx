@@ -21,7 +21,7 @@ export default function PoliticaCookiesPage() {
                     <section className="space-y-3">
                         <h2 className="font-serif text-2xl font-semibold text-foreground">1. ¿Qué es una cookie en términos sencillos?</h2>
                         <p>
-                            Pensá en una cookie como una pequeña &quot;nota mental&quot; o un post-it digital que nuestra web deja en tu navegador. Sirve simplemente para que el sitio recuerde que ya nos visitaste, mantenga tus preferencias seleccionadas (como guardar los artículos en tu carrito de compras) y nos ayude a entender cómo navegas por la tienda para que podamos hacerla más cómoda y rápida.
+                            Piensa en una cookie como una pequeña &quot;nota mental&quot; o un post-it digital que nuestra web deja en tu navegador. Sirve simplemente para que el sitio recuerde que ya nos visitaste, mantenga tus preferencias seleccionadas (como guardar los artículos en tu carrito de compras) y nos ayude a entender cómo navegas por la tienda para que podamos hacerla más cómoda y rápida.
                         </p>
                         <p>
                             Queremos que te quedes tranquilo: ninguna de las cookies que usamos en ConhdeHelena almacena información personal sensible como tu nombre, DNI, dirección o datos bancarios.
@@ -71,15 +71,15 @@ export default function PoliticaCookiesPage() {
                     </section>
 
                     <section className="space-y-3">
-                        <h2 className="font-serif text-2xl font-semibold text-foreground">4. Vos tenés el control absoluto</h2>
+                        <h2 className="font-serif text-2xl font-semibold text-foreground">4. Tú tienes el control absoluto</h2>
                         <p>
-                            Al igual que elegís cómo querés que personalicemos tus regalos, también tenés el control total sobre tus cookies. Podés desactivarlas, bloquearlas o borrarlas en cualquier momento modificando la configuración de tu navegador.
+                            Al igual que eliges cómo quieres que personalicemos tus regalos, también tienes el control total sobre tus cookies. Puedes desactivarlas, bloquearlas o borrarlas en cualquier momento modificando la configuración de tu navegador.
                         </p>
                         <p>
-                            Tené en cuenta que si desactivas por completo las cookies necesarias, es posible que algunas funciones básicas de la tienda (como el carrito de compras) no se comporten como esperas. 
+                            Ten en cuenta que si desactivas por completo las cookies necesarias, es posible que algunas funciones básicas de la tienda (como el carrito de compras) no se comporten como esperas.
                         </p>
                         <p>
-                            Si querés cambiar la configuración de tu navegador, te dejamos guías sencillas para los navegadores más habituales:
+                            Si quieres cambiar la configuración de tu navegador, te dejamos guías sencillas para los navegadores más habituales:
                         </p>
                         <ul className="list-disc pl-6 space-y-1">
                             <li><a href="https://support.google.com/chrome/answer/95647" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Configurar cookies en Google Chrome</a></li>

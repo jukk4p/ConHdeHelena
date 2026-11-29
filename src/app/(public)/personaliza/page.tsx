@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
 import { motion } from "framer-motion";
 
 export default function PersonalizaPage() {
@@ -17,8 +17,8 @@ export default function PersonalizaPage() {
                     className="object-cover scale-105"
                     priority
                 />
-                <div className="absolute inset-0 bg-black/40 backdrop-blur-[1px]" />
-                <div className="absolute inset-0 bg-gradient-to-b from-black/20 via-transparent to-background" />
+                <div className="absolute inset-0 bg-black/20" />
+                <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/35 to-background" />
 
                 <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
                     <motion.div
@@ -26,8 +26,12 @@ export default function PersonalizaPage() {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.8 }}
                     >
+                        <div className="inline-flex items-center gap-2 bg-white/90 backdrop-blur-md px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase text-primary mb-6 border border-white/20 shadow-sm">
+                            <Sparkles className="w-3.5 h-3.5" />
+                            <span>Diseño a Medida · Sevilla</span>
+                        </div>
                         <h1 className="font-serif text-5xl md:text-7xl font-bold mb-6 drop-shadow-lg">
-                            Hecho <span className="italic font-light text-primary">para ti</span>
+                            Hecho <span className="italic font-light text-brand">para ti</span>
                         </h1>
                         <p className="text-white/90 max-w-2xl mx-auto text-lg md:text-xl font-light leading-relaxed drop-shadow-md">
                             Damos vida a tus ideas con cariño. Diseñamos juntos cada detalle.
