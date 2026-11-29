@@ -32,9 +32,12 @@ export async function updateSession(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser()
 
-  // Solo se consulta el rol si hace falta (ruta de admin, o ya hay sesión en /admin/login)
+  // Solo se consulta el rol si hace falta (ruta de admin o de cuenta de cliente)
   let isAdmin = false
-  if (user && (request.nextUrl.pathname.startsWith('/admin'))) {
+  if (
+    user &&
+    (request.nextUrl.pathname.startsWith('/admin') || request.nextUrl.pathname.startsWith('/cuenta'))
+  ) {
     const { data: profile } = await supabase
       .from('profiles')
       .select('role')
@@ -77,6 +80,13 @@ export async function updateSession(request: NextRequest) {
     if (!user) {
       const url = request.nextUrl.clone()
       url.pathname = '/cuenta/login'
+      return NextResponse.redirect(url)
+    }
+
+    // Un admin no tiene cuenta de cliente: lo mandamos directo a su panel
+    if (isAdmin) {
+      const url = request.nextUrl.clone()
+      url.pathname = '/admin/orders'
       return NextResponse.redirect(url)
     }
   }

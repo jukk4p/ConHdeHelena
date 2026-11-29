@@ -17,16 +17,23 @@ interface ParsedDetails {
   note: string | null
 }
 
+const NOTE_PREFIXES = ['Personalización:', 'Nota general:', 'Nota:']
+
 function parseDetails(raw: string | null): ParsedDetails {
   if (!raw) return { quantity: null, unitPrice: null, note: null }
   const lines = raw.split('\n')
   const qtyMatch = lines[0]?.match(/\(x(\d+)\)/)
   const priceLine = lines.find((l) => l.startsWith('Precio Ud:'))
-  const noteLine = lines.find((l) => l.startsWith('Nota:'))
+  const noteLines = lines
+    .map((l) => {
+      const prefix = NOTE_PREFIXES.find((p) => l.startsWith(p))
+      return prefix ? l.replace(prefix, '').trim() : null
+    })
+    .filter((l): l is string => !!l)
   return {
     quantity: qtyMatch ? qtyMatch[1] : null,
     unitPrice: priceLine ? priceLine.replace('Precio Ud:', '').trim() : null,
-    note: noteLine ? noteLine.replace('Nota:', '').trim() : null,
+    note: noteLines.length ? noteLines.join(' · ') : null,
   }
 }
 

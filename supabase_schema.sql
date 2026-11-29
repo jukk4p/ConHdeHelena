@@ -80,6 +80,42 @@ CREATE POLICY "Los clientes ven solo sus propios pedidos" ON public.orders
   FOR SELECT USING (user_id = auth.uid());
 
 -- ==========================================
+-- FACTURAS MANUALES (excepción puntual, p. ej. un cliente con NIF)
+-- ==========================================
+-- No sustituye al recibo simple automático: esto es solo para cuando
+-- alguien pide de verdad una factura fiscal con sus datos (nombre/razón
+-- social, NIF/CIF, dirección). Se crea a mano desde el panel, una por
+-- pedido, y una vez creada no se edita (si hay un error, se anula y se
+-- hace una nueva como correctiva, como con cualquier factura real).
+CREATE TABLE public.invoices (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  order_id UUID NOT NULL REFERENCES public.orders(id),
+  invoice_number TEXT NOT NULL UNIQUE,
+  fiscal_name TEXT NOT NULL,
+  fiscal_id TEXT NOT NULL,
+  fiscal_address TEXT,
+  base_amount DECIMAL(10,2) NOT NULL,
+  vat_rate DECIMAL(5,2) NOT NULL DEFAULT 21,
+  vat_amount DECIMAL(10,2) NOT NULL,
+  total_amount DECIMAL(10,2) NOT NULL,
+  created_at TIMESTAMP WITH TIME ZONE DEFAULT timezone('utc'::text, now()) NOT NULL
+);
+
+ALTER TABLE public.invoices ENABLE ROW LEVEL SECURITY;
+
+-- Solo el admin puede ver y crear facturas: llevan NIF y dirección del
+-- cliente, un dato más sensible que lo que ya hay en `orders`, así que
+-- NO reutilizamos la política genérica "autenticados" de otras tablas
+-- (eso dejaría a cualquier cliente registrado leer facturas ajenas).
+CREATE POLICY "Solo el admin gestiona facturas" ON public.invoices
+  FOR ALL USING (
+    EXISTS (
+      SELECT 1 FROM public.profiles
+      WHERE profiles.id = auth.uid() AND profiles.role = 'admin'
+    )
+  );
+
+-- ==========================================
 -- CONFIGURACIÓN DE STORAGE (ALMACENAMIENTO)
 -- ==========================================
 

@@ -25,7 +25,7 @@ function formatEur(n: number): string {
 }
 
 export default function CartDrawer() {
-    const { items, isOpen, closeCart, removeItem, updateQuantity, clearCart, totalItems, totalPrice } = useCart();
+    const { items, isOpen, closeCart, removeItem, updateQuantity, updateNote, clearCart, totalItems, totalPrice } = useCart();
 
     const [name, setName] = useState("");
     const [phone, setPhone] = useState("");
@@ -72,7 +72,8 @@ export default function CartDrawer() {
                         customization_details: [
                             `${item.title} (x${item.quantity})`,
                             `Precio Ud: ${item.price}`,
-                            note.trim() ? `Nota: ${note.trim()}` : null,
+                            item.note?.trim() ? `Personalización: ${item.note.trim()}` : null,
+                            note.trim() ? `Nota general: ${note.trim()}` : null,
                         ].filter(Boolean).join("\n"),
                         status: "pending",
                     })
@@ -84,11 +85,14 @@ export default function CartDrawer() {
                 `${name.trim()} · ${phone.trim()}`,
                 ``,
                 `*Productos*`,
-                ...items.map((item) => `• ${item.title} x${item.quantity} — ${item.price}/ud`),
+                ...items.flatMap((item) => [
+                    `• ${item.title} x${item.quantity} — ${item.price}/ud`,
+                    item.note?.trim() ? `   ↳ ${item.note.trim()}` : null,
+                ].filter((line): line is string => line !== null)),
                 ``,
                 `*Total estimado: ${formatEur(totalPrice)}*`,
                 note.trim() ? `` : null,
-                note.trim() ? `*Nota*` : null,
+                note.trim() ? `*Nota general*` : null,
                 note.trim() ? note.trim() : null,
                 ``,
                 `¡Gracias por tu interés!`,
@@ -264,6 +268,14 @@ export default function CartDrawer() {
                                                                     </button>
                                                                 </div>
                                                             </div>
+                                                            <input
+                                                                type="text"
+                                                                value={item.note || ""}
+                                                                onChange={(e) => updateNote(item.id, e.target.value)}
+                                                                placeholder="Personalización: texto a grabar, color…"
+                                                                aria-label={`Personalización para ${item.title}`}
+                                                                className="w-full mt-2 px-3 py-2 rounded-xl border border-foreground/10 bg-surface text-xs text-foreground placeholder:text-foreground/30 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
+                                                            />
                                                         </div>
                                                     </div>
                                                 ))}
@@ -304,14 +316,14 @@ export default function CartDrawer() {
                                                 </div>
                                                 <div className="space-y-1.5">
                                                     <label htmlFor="cart-note" className="text-xs font-semibold text-foreground/60">
-                                                        Nota o personalización <span className="font-normal text-foreground/30">(opcional)</span>
+                                                        Nota general del pedido <span className="font-normal text-foreground/30">(opcional)</span>
                                                     </label>
                                                     <textarea
                                                         id="cart-note"
                                                         rows={2}
                                                         value={note}
                                                         onChange={(e) => setNote(e.target.value)}
-                                                        placeholder="Texto a grabar, fecha especial, color preferido…"
+                                                        placeholder="Fecha de entrega, dirección u otra info general…"
                                                         className="w-full px-4 py-3 rounded-2xl border border-foreground/12 bg-surface text-sm text-foreground placeholder:text-foreground/30 focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all resize-none"
                                                     />
                                                 </div>

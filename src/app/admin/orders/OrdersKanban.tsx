@@ -1,9 +1,10 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/utils/supabase/client'
-import { Clock, Hammer, Truck, CheckCircle2, Phone, ChevronDown, Plus, Trash2 } from 'lucide-react'
+import { Clock, Hammer, Truck, CheckCircle2, Phone, ChevronDown, Plus, Trash2, Receipt, FileText } from 'lucide-react'
 import OrderFormModal from './OrderFormModal'
 import { deleteOrder } from './actions'
 
@@ -40,16 +41,23 @@ interface ParsedDetails {
   note: string | null
 }
 
+const NOTE_PREFIXES = ['Personalización:', 'Nota general:', 'Nota:']
+
 function parseDetails(raw: string | null): ParsedDetails {
   if (!raw) return { quantity: null, unitPrice: null, note: null }
   const lines = raw.split('\n')
   const qtyMatch = lines[0]?.match(/\(x(\d+)\)/)
   const priceLine = lines.find((l) => l.startsWith('Precio Ud:'))
-  const noteLine = lines.find((l) => l.startsWith('Nota:'))
+  const noteLines = lines
+    .map((l) => {
+      const prefix = NOTE_PREFIXES.find((p) => l.startsWith(p))
+      return prefix ? l.replace(prefix, '').trim() : null
+    })
+    .filter((l): l is string => !!l)
   return {
     quantity: qtyMatch ? qtyMatch[1] : null,
     unitPrice: priceLine ? priceLine.replace('Precio Ud:', '').trim() : null,
-    note: noteLine ? noteLine.replace('Nota:', '').trim() : null,
+    note: noteLines.length ? noteLines.join(' · ') : null,
   }
 }
 
@@ -368,6 +376,27 @@ function OrderCard({
             <ChevronDown className="w-4 h-4" />
           </div>
         </div>
+
+        {order.status === 'delivered' && (
+          <div className="flex items-center gap-2">
+            <Link
+              href={`/admin/orders/${order.id}/recibo`}
+              target="_blank"
+              className="flex-1 flex items-center justify-center gap-1.5 text-xs bg-background hover:bg-foreground/5 border border-foreground/10 text-foreground/70 px-3 py-2.5 rounded-xl font-semibold transition-all min-h-[40px] touch-manipulation"
+            >
+              <Receipt className="w-3.5 h-3.5" />
+              Ver recibo
+            </Link>
+            <Link
+              href={`/admin/orders/${order.id}/factura`}
+              target="_blank"
+              className="flex-1 flex items-center justify-center gap-1.5 text-xs bg-background hover:bg-foreground/5 border border-foreground/10 text-foreground/70 px-3 py-2.5 rounded-xl font-semibold transition-all min-h-[40px] touch-manipulation"
+            >
+              <FileText className="w-3.5 h-3.5" />
+              Factura manual
+            </Link>
+          </div>
+        )}
       </div>
     </div>
   )

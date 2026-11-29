@@ -9,6 +9,7 @@ export interface CartItem {
     category: string;
     image?: string;
     quantity: number;
+    note?: string;
 }
 
 interface CartContextValue {
@@ -16,9 +17,10 @@ interface CartContextValue {
     isOpen: boolean;
     openCart: () => void;
     closeCart: () => void;
-    addItem: (product: Omit<CartItem, "quantity">, qty?: number) => void;
+    addItem: (product: Omit<CartItem, "quantity" | "note">, qty?: number) => void;
     removeItem: (id: CartItem["id"]) => void;
     updateQuantity: (id: CartItem["id"], quantity: number) => void;
+    updateNote: (id: CartItem["id"], note: string) => void;
     clearCart: () => void;
     totalItems: number;
     totalPrice: number;
@@ -80,6 +82,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
         setItems((prev) => prev.map((i) => (i.id === id ? { ...i, quantity } : i)));
     };
 
+    const updateNote: CartContextValue["updateNote"] = (id, note) => {
+        setItems((prev) => prev.map((i) => (i.id === id ? { ...i, note } : i)));
+    };
+
     const clearCart = () => setItems([]);
     const openCart = () => setIsOpen(true);
     const closeCart = () => setIsOpen(false);
@@ -97,6 +103,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
                 addItem,
                 removeItem,
                 updateQuantity,
+                updateNote,
                 clearCart,
                 totalItems,
                 totalPrice,

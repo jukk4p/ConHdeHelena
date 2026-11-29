@@ -4,6 +4,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import CookieBanner from "@/components/layout/CookieBanner";
 import { CartProvider } from "@/context/CartContext";
 import CartDrawer from "@/components/shop/CartDrawer";
+import WhatsAppButton from "@/components/layout/WhatsAppButton";
 
 export default function PublicLayout({
   children,
@@ -19,6 +20,7 @@ export default function PublicLayout({
         <Footer />
         <CookieBanner />
         <CartDrawer />
+        <WhatsAppButton />
       </div>
     </CartProvider>
   );
