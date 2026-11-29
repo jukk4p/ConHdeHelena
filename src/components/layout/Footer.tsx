@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { InstagramIcon, TikTokIcon, YoutubeIcon } from "./SocialIcons";
+import { COOKIE_PREFERENCES_EVENT } from "./CookieBanner";
 
 export default function Footer() {
     return (
@@ -104,6 +105,13 @@ export default function Footer() {
                         <Link href="/condiciones-compra" className="hover:text-primary transition-colors">
                             Condiciones de Compra y Devoluciones
                         </Link>
+                        <button
+                            type="button"
+                            onClick={() => window.dispatchEvent(new Event(COOKIE_PREFERENCES_EVENT))}
+                            className="hover:text-primary transition-colors"
+                        >
+                            Preferencias de Cookies
+                        </button>
                     </div>
 
                     <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0 text-sm text-foreground/70">
