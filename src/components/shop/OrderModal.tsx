@@ -78,9 +78,11 @@ export default function OrderModal({ product, isOpen, onClose }: OrderModalProps
 
         // Guardar en Supabase
         const supabase = createClient();
+        const { data: { user } } = await supabase.auth.getUser();
         await supabase.from("orders").insert({
             customer_name: name.trim(),
             customer_phone: phone.trim(),
+            user_id: user?.id ?? null,
             product_id: isUuid ? product.id : null,
             customization_details: `${product.title} (x${quantity})\nPrecio Ud: ${product.price}\nNota: ${note}`,
             status: "pending"
@@ -88,18 +90,18 @@ export default function OrderModal({ product, isOpen, onClose }: OrderModalProps
 
         const lines = [
             `*Nuevo pedido — ConhdeHelena*`,
+            `${name.trim()} · ${phone.trim()}`,
             ``,
-            `*Producto:* ${product.title}`,
-            `*Categoría:* ${product.category}`,
-            `*Precio unitario:* ${product.price}`,
-            `*Cantidad:* ${quantity}`,
-            `*Nombre:* ${name.trim()}`,
-            `*Teléfono:* ${phone.trim()}`,
-            note.trim() ? `*Nota:* ${note.trim()}` : null,
+            `*Producto*`,
+            `${product.title} (${product.category})`,
+            `Cantidad: ${quantity} · Precio ud: ${product.price}`,
             ``,
+            note.trim() ? `*Nota*` : null,
+            note.trim() ? note.trim() : null,
+            note.trim() ? `` : null,
             `¡Gracias por tu interés!`,
         ]
-            .filter(Boolean)
+            .filter((line) => line !== null)
             .join("\n");
 
         const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines)}`;

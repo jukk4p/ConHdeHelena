@@ -58,10 +58,13 @@ export default async function CuentaPage() {
     .eq('id', user.id)
     .single()
 
-  // RLS ya restringe esta consulta a los pedidos cuyo telefono coincide con el del perfil
+  // Filtrado por user_id (la cuenta real que hizo el pedido), nunca por el
+  // teléfono del perfil: ese campo lo puede editar cualquiera y antes dejaba
+  // ver pedidos ajenos con solo poner el mismo número.
   const { data: orders } = await supabase
     .from('orders')
     .select('id, created_at, status, customization_details, products(name, price)')
+    .eq('user_id', user.id)
     .order('created_at', { ascending: false })
 
   return (
@@ -73,9 +76,7 @@ export default async function CuentaPage() {
               Hola, <span className="text-primary italic font-light">{profile?.full_name || 'de nuevo'}</span>
             </h1>
             <p className="text-foreground/60 font-light">
-              {profile?.phone
-                ? `Pedidos asociados al teléfono ${profile.phone}`
-                : 'Añade tu teléfono desde el registro para ver tus pedidos aquí.'}
+              Pedidos hechos con esta cuenta
             </p>
           </div>
           {orders && orders.length > 0 && (
@@ -165,7 +166,7 @@ export default async function CuentaPage() {
               </div>
               <h3 className="font-serif text-xl font-bold text-foreground mb-2">Aún no tienes pedidos</h3>
               <p className="text-foreground/50 font-light text-sm">
-                Cuando hagas un pedido con este mismo teléfono, aparecerá aquí.
+                Cuando hagas un pedido con la sesión iniciada, aparecerá aquí.
               </p>
             </div>
           )}

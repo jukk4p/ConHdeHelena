@@ -63,6 +63,23 @@ CREATE POLICY "Permitir insertar pedidos a anónimos" ON public.orders
   FOR INSERT WITH CHECK (true);
 
 -- ==========================================
+-- VINCULAR PEDIDOS A LA CUENTA REAL (no al teléfono autodeclarado)
+-- ==========================================
+-- user_id solo se rellena cuando el pedido se hace con sesión iniciada;
+-- un pedido de invitado se queda en NULL y no aparece en ninguna cuenta.
+ALTER TABLE public.orders ADD COLUMN IF NOT EXISTS user_id UUID REFERENCES auth.users(id);
+
+-- IMPORTANTE: si existe una política de SELECT en `orders` basada en
+-- `profiles.phone` (coincidencia de teléfono autoeditable por el cliente),
+-- hay que eliminarla manualmente desde el dashboard de Supabase
+-- (Authentication > Policies > orders) antes de que esta entre en vigor,
+-- porque ese campo lo puede cambiar cualquier usuario y dejaba ver pedidos
+-- ajenos. Esta política nueva es la que debe quedar como única fuente de
+-- verdad para que un cliente vea "sus" pedidos:
+CREATE POLICY "Los clientes ven solo sus propios pedidos" ON public.orders
+  FOR SELECT USING (user_id = auth.uid());
+
+-- ==========================================
 -- CONFIGURACIÓN DE STORAGE (ALMACENAMIENTO)
 -- ==========================================
 

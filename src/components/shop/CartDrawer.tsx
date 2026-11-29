@@ -61,11 +61,13 @@ export default function CartDrawer() {
 
         try {
             const supabase = createClient();
+            const { data: { user } } = await supabase.auth.getUser();
             await Promise.all(
                 items.map((item) =>
                     supabase.from("orders").insert({
                         customer_name: name.trim(),
                         customer_phone: phone.trim(),
+                        user_id: user?.id ?? null,
                         product_id: isUuid(item.id) ? item.id : null,
                         customization_details: [
                             `${item.title} (x${item.quantity})`,
@@ -79,17 +81,18 @@ export default function CartDrawer() {
 
             const lines = [
                 `*Nuevo pedido — ConhdeHelena*`,
+                `${name.trim()} · ${phone.trim()}`,
                 ``,
-                `*Productos:*`,
+                `*Productos*`,
                 ...items.map((item) => `• ${item.title} x${item.quantity} — ${item.price}/ud`),
                 ``,
-                `*Total estimado:* ${formatEur(totalPrice)}`,
-                `*Nombre:* ${name.trim()}`,
-                `*Teléfono:* ${phone.trim()}`,
-                note.trim() ? `*Nota:* ${note.trim()}` : null,
+                `*Total estimado: ${formatEur(totalPrice)}*`,
+                note.trim() ? `` : null,
+                note.trim() ? `*Nota*` : null,
+                note.trim() ? note.trim() : null,
                 ``,
                 `¡Gracias por tu interés!`,
-            ].filter(Boolean).join("\n");
+            ].filter((line) => line !== null).join("\n");
 
             const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines)}`;
             setSuccessUrl(url);
