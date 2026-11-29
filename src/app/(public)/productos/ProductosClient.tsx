@@ -152,8 +152,8 @@ export default function ProductosClient({ products = [] }: { products?: Product[
                                         </div>
                                     </Link>
 
-                                    {/* Cart button — opens WhatsApp order modal */}
-                                    <CartButton product={product as { id: string | number; title: string; price: string; category: string }} />
+                                    {/* Cart button — añade al carrito, o abre el modal de consulta */}
+                                    <CartButton product={{ id: product.id, title: product.title, price: product.price, category: product.category, image: getProductImage(product) }} />
                                 </div>
                             </motion.div>
                         ))}

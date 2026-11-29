@@ -87,17 +87,17 @@ export default function OrderModal({ product, isOpen, onClose }: OrderModalProps
         });
 
         const lines = [
-            `🛍️ *Nuevo pedido — ConhdeHelena*`,
+            `*Nuevo pedido — ConhdeHelena*`,
             ``,
-            `📦 *Producto:* ${product.title}`,
-            `🏷️ *Categoría:* ${product.category}`,
-            `💰 *Precio unitario:* ${product.price}`,
-            `🔢 *Cantidad:* ${quantity}`,
-            `👤 *Nombre:* ${name.trim()}`,
-            `📱 *Teléfono:* ${phone.trim()}`,
-            note.trim() ? `📝 *Nota:* ${note.trim()}` : null,
+            `*Producto:* ${product.title}`,
+            `*Categoría:* ${product.category}`,
+            `*Precio unitario:* ${product.price}`,
+            `*Cantidad:* ${quantity}`,
+            `*Nombre:* ${name.trim()}`,
+            `*Teléfono:* ${phone.trim()}`,
+            note.trim() ? `*Nota:* ${note.trim()}` : null,
             ``,
-            `¡Gracias por tu interés! 🌿`,
+            `¡Gracias por tu interés!`,
         ]
             .filter(Boolean)
             .join("\n");

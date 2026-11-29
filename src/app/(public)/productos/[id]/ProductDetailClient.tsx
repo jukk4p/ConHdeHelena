@@ -6,6 +6,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowLeft, ShoppingBag, MessageCircle, Heart, Share2, Check } from "lucide-react";
 import OrderModal from "@/components/shop/OrderModal";
+import { useCart } from "@/context/CartContext";
 
 interface Product {
     id: string | number;
@@ -21,6 +22,7 @@ interface Product {
 export default function ProductDetailClient({ product }: { product: Product }) {
     const [isOrderOpen, setIsOrderOpen] = useState(false);
     const hasFixedPrice = product.price !== "Consultar precio";
+    const { addItem } = useCart();
 
     const getProductImage = (product: Product) => {
         return product.image_url || `/images/assets/${product.img}`;
@@ -98,7 +100,19 @@ export default function ProductDetailClient({ product }: { product: Product }) {
 
                         <div className="pt-8 flex flex-col sm:flex-row gap-4">
                             <button
-                                onClick={() => setIsOrderOpen(true)}
+                                onClick={() => {
+                                    if (hasFixedPrice) {
+                                        addItem({
+                                            id: product.id,
+                                            title: product.title,
+                                            price: product.price,
+                                            category: product.category,
+                                            image: getProductImage(product),
+                                        });
+                                    } else {
+                                        setIsOrderOpen(true);
+                                    }
+                                }}
                                 className="flex-1 bg-foreground text-background px-8 py-4 rounded-full text-center text-lg font-bold hover:bg-primary transition-all duration-300 shadow-xl shadow-foreground/5 flex items-center justify-center space-x-3 cursor-pointer"
                             >
                                 {hasFixedPrice ? (
@@ -106,7 +120,7 @@ export default function ProductDetailClient({ product }: { product: Product }) {
                                 ) : (
                                     <MessageCircle className="w-5 h-5" />
                                 )}
-                                <span>{hasFixedPrice ? "Pedir por WhatsApp" : "Solicitar presupuesto"}</span>
+                                <span>{hasFixedPrice ? "Añadir al carrito" : "Solicitar presupuesto"}</span>
                             </button>
                             <div className="flex gap-4">
                                 <button className="p-4 rounded-full border border-foreground/10 hover:border-primary hover:text-primary transition-all group">
@@ -118,11 +132,13 @@ export default function ProductDetailClient({ product }: { product: Product }) {
                             </div>
                         </div>
 
-                        <OrderModal
-                            product={{ id: product.id, title: product.title, price: product.price, category: product.category }}
-                            isOpen={isOrderOpen}
-                            onClose={() => setIsOrderOpen(false)}
-                        />
+                        {!hasFixedPrice && (
+                            <OrderModal
+                                product={{ id: product.id, title: product.title, price: product.price, category: product.category }}
+                                isOpen={isOrderOpen}
+                                onClose={() => setIsOrderOpen(false)}
+                            />
+                        )}
 
                         <div className="bg-surface p-8 rounded-3xl border border-foreground/5 space-y-4">
                             <h3 className="font-serif text-lg font-bold italic">Pieza única y personalizada</h3>

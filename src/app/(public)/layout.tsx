@@ -2,6 +2,8 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import JsonLd from "@/components/seo/JsonLd";
 import CookieBanner from "@/components/layout/CookieBanner";
+import { CartProvider } from "@/context/CartContext";
+import CartDrawer from "@/components/shop/CartDrawer";
 
 export default function PublicLayout({
   children,
@@ -9,12 +11,15 @@ export default function PublicLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <div className="flex flex-col min-h-screen">
-      <JsonLd />
-      <Navbar />
-      <main className="flex-grow pt-24">{children}</main>
-      <Footer />
-      <CookieBanner />
-    </div>
+    <CartProvider>
+      <div className="flex flex-col min-h-screen">
+        <JsonLd />
+        <Navbar />
+        <main className="flex-grow pt-24">{children}</main>
+        <Footer />
+        <CookieBanner />
+        <CartDrawer />
+      </div>
+    </CartProvider>
   );
 }

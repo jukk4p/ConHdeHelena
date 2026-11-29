@@ -8,29 +8,48 @@ import OrderFormModal from './OrderFormModal'
 import { deleteOrder } from './actions'
 
 const statusConfig = {
-  pending: { 
-    label: 'Pendiente', 
+  pending: {
+    label: 'Pendiente',
     icon: Clock,
-    color: 'bg-orange-50 text-orange-700 border-orange-200',
-    indicator: 'bg-orange-500'
+    color: 'bg-amber-50 text-amber-700 border-amber-200',
+    indicator: 'bg-amber-500'
   },
-  manufacturing: { 
-    label: 'En Taller', 
+  manufacturing: {
+    label: 'En Taller',
     icon: Hammer,
-    color: 'bg-blue-50 text-blue-700 border-blue-200',
-    indicator: 'bg-blue-500'
+    color: 'bg-primary/10 text-primary border-primary/20',
+    indicator: 'bg-primary'
   },
-  shipped: { 
-    label: 'Enviado', 
+  shipped: {
+    label: 'Enviado',
     icon: Truck,
-    color: 'bg-purple-50 text-purple-700 border-purple-200',
-    indicator: 'bg-purple-500'
+    color: 'bg-sky-50 text-sky-700 border-sky-200',
+    indicator: 'bg-sky-500'
   },
-  delivered: { 
-    label: 'Entregado', 
+  delivered: {
+    label: 'Entregado',
     icon: CheckCircle2,
-    color: 'bg-green-50 text-green-700 border-green-200',
-    indicator: 'bg-green-500'
+    color: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+    indicator: 'bg-emerald-500'
+  }
+}
+
+interface ParsedDetails {
+  quantity: string | null
+  unitPrice: string | null
+  note: string | null
+}
+
+function parseDetails(raw: string | null): ParsedDetails {
+  if (!raw) return { quantity: null, unitPrice: null, note: null }
+  const lines = raw.split('\n')
+  const qtyMatch = lines[0]?.match(/\(x(\d+)\)/)
+  const priceLine = lines.find((l) => l.startsWith('Precio Ud:'))
+  const noteLine = lines.find((l) => l.startsWith('Nota:'))
+  return {
+    quantity: qtyMatch ? qtyMatch[1] : null,
+    unitPrice: priceLine ? priceLine.replace('Precio Ud:', '').trim() : null,
+    note: noteLine ? noteLine.replace('Nota:', '').trim() : null,
   }
 }
 
@@ -265,6 +284,13 @@ function OrderCard({
   onDelete: (id: string, customerName: string) => void
 }) {
   const config = statusConfig[order.status]
+  const { quantity, unitPrice, note } = parseDetails(order.customization_details)
+  const unitPriceNumber = Number(order.products?.price)
+  const lineTotal = unitPriceNumber > 0 ? unitPriceNumber * (quantity ? Number(quantity) : 1) : null
+  const waMessage = [
+    `Hola ${order.customer_name},`,
+    `sobre tu pedido de ${order.products ? order.products.name : 'producto personalizado'}${quantity ? ` (x${quantity})` : ''}:`,
+  ].join(' ')
 
   return (
     <div className={`bg-surface p-6 rounded-[2rem] shadow-xl shadow-foreground/5 border border-foreground/5 hover:-translate-y-0.5 hover:shadow-2xl hover:shadow-foreground/10 transition-all duration-300 relative overflow-hidden group ${updating ? 'opacity-50 pointer-events-none' : ''}`}>
@@ -286,25 +312,36 @@ function OrderCard({
           </button>
         </div>
       </div>
-      
-      <p className="text-xs font-bold text-primary mb-4 truncate bg-primary/5 inline-block px-3 py-1 rounded-full border border-primary/10">
+
+      <p className="text-xs font-bold text-primary mb-3 truncate bg-primary/5 inline-block px-3 py-1 rounded-full border border-primary/10">
         {order.products ? order.products.name : 'Producto Personalizado'}
       </p>
 
-      <div className="text-xs text-foreground/60 line-clamp-3 mb-5 leading-relaxed font-light whitespace-pre-wrap">
-        {order.customization_details || "Sin detalles adicionales."}
-      </div>
-      
+      {(quantity || unitPrice) && (
+        <div className="flex items-center gap-3 text-xs text-foreground/50 mb-2">
+          {quantity && <span>Cantidad: <strong className="text-foreground">{quantity}</strong></span>}
+          {unitPrice && <span>Ud: <strong className="text-foreground">{unitPrice}</strong></span>}
+        </div>
+      )}
+
+      {note ? (
+        <p className="text-xs text-foreground/70 mb-5 leading-relaxed font-medium whitespace-pre-wrap bg-background/60 border border-foreground/5 rounded-xl px-3 py-2.5">
+          &quot;{note}&quot;
+        </p>
+      ) : !order.customization_details ? (
+        <p className="text-xs text-foreground/40 mb-5 italic">Sin detalles adicionales.</p>
+      ) : null}
+
       <div className="flex flex-col gap-4 pt-4 border-t border-foreground/5">
         {/* Pricing & WhatsApp Actions */}
         <div className="flex items-center justify-between">
           <span className="font-serif font-extrabold text-lg text-foreground">
-            {order.products?.price ? `${order.products.price}€` : 'Personalizado'}
+            {lineTotal !== null ? `${lineTotal.toFixed(0)}€` : 'Personalizado'}
           </span>
           {order.customer_phone && (
-            <a 
-              href={`https://wa.me/${order.customer_phone.replace(/\D/g, '')}`} 
-              target="_blank" 
+            <a
+              href={`https://wa.me/${order.customer_phone.replace(/\D/g, '')}?text=${encodeURIComponent(waMessage)}`}
+              target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-1.5 text-xs bg-green-50 text-green-700 hover:bg-green-100 px-4 py-2.5 rounded-full font-bold transition-all min-h-[44px] touch-manipulation cursor-pointer border border-green-200"
             >

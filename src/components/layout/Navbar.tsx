@@ -7,6 +7,7 @@ import Image from "next/image";
 import { X, ArrowRight, User } from "lucide-react";
 import { InstagramIcon, TikTokIcon, YoutubeIcon } from "./SocialIcons";
 import { motion, AnimatePresence } from "framer-motion";
+import CartTrigger from "@/components/shop/CartTrigger";
 
 const navLinks = [
     { name: "Inicio", href: "/" },
@@ -103,6 +104,7 @@ export default function Navbar() {
                         >
                             <User className="w-5 h-5" />
                         </Link>
+                        <CartTrigger />
                         <Link
                             href="/contacto"
                             className="bg-primary text-white px-8 py-3 rounded-full text-sm font-bold shadow-lg shadow-primary/20 hover:scale-105 transition-all duration-300 active:scale-95"
@@ -112,7 +114,8 @@ export default function Navbar() {
                     </div>
 
                     {/* Mobile Menu Button */}
-                    <div className="md:hidden flex items-center relative z-50">
+                    <div className="md:hidden flex items-center gap-1 relative z-50">
+                        <CartTrigger />
                         <button
                             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
                             className="p-2 text-foreground hover:text-primary transition-all duration-300 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
