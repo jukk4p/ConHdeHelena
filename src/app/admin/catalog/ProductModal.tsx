@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { X, Tag, Euro, Image as ImageIcon, AlignLeft, ToggleLeft, ToggleRight, Loader2 } from 'lucide-react'
+import { X, Tag, Euro, Image as ImageIcon, ToggleLeft, ToggleRight, Loader2 } from 'lucide-react'
 import { saveProduct } from './actions'
 import { createClient } from '@/utils/supabase/client'
 
@@ -107,7 +107,7 @@ export default function ProductModal({ product, isOpen, onClose, onSuccess }: Pr
 
       const supabase = createClient()
       
-      const { data, error: uploadError } = await supabase.storage
+      const { error: uploadError } = await supabase.storage
         .from('products')
         .upload(filePath, file, {
           cacheControl: '3600',

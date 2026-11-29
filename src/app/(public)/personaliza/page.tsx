@@ -79,12 +79,9 @@ export default function PersonalizaPage() {
                                     className={`flex flex-col lg:flex-row items-center gap-12 lg:gap-24 ${idx % 2 === 1 ? 'lg:flex-row-reverse' : ''}`}
                                 >
                                     <div className={`w-full lg:w-1/2 space-y-6 ${idx % 2 === 1 ? 'lg:text-right' : ''}`}>
-                                        <span className="text-primary font-bold tracking-[0.2em] text-xs uppercase block">
-                                            {step.label}
-                                        </span>
-                                        <h3 className="font-serif text-3xl md:text-5xl font-bold text-foreground leading-[1.1]">
-                                            {step.title}
-                                        </h3>
+                                        <h2 className="font-serif text-3xl md:text-5xl font-bold text-foreground leading-[1.1]">
+                                            <span className="text-primary">{idx + 1}.</span> {step.title}
+                                        </h2>
                                         <p className="text-foreground/70 text-lg md:text-xl font-light leading-relaxed max-w-lg ml-0 mr-auto lg:mx-0">
                                             {step.desc}
                                         </p>
@@ -113,6 +110,9 @@ export default function PersonalizaPage() {
                                             />
                                             <div className="absolute inset-0 bg-gradient-to-tr from-black/10 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
                                         </div>
+                                        <p className={`mt-4 text-foreground/70 font-bold tracking-[0.2em] text-xs uppercase ${idx % 2 === 1 ? 'lg:text-right' : ''}`}>
+                                            {step.label}
+                                        </p>
                                     </div>
                                 </motion.div>
                             ))}
@@ -131,14 +131,14 @@ export default function PersonalizaPage() {
             >
                 <div className="max-w-7xl mx-auto px-4 text-center">
                     <h2 className="font-serif text-4xl md:text-6xl font-bold mb-8">
-                        ¿Le ponemos <span className="italic text-primary font-light">nombre</span> a tu idea?
+                        ¿Le ponemos <span className="italic text-brand font-light">nombre</span> a tu idea?
                     </h2>
                     <p className="text-background/70 max-w-2xl mx-auto mb-12 text-lg">
                         Cuéntanos qué tienes en mente y te decimos cómo lo haríamos realidad, sin compromiso.
                     </p>
                     <Link
                         href="/contacto"
-                        className="inline-flex items-center bg-primary text-white px-10 py-5 rounded-full text-lg font-medium hover:bg-primary-hover transition-colors shadow-xl shadow-primary/20"
+                        className="inline-flex items-center bg-primary text-white px-10 py-5 rounded-full text-lg font-medium hover:bg-primary-hover transition-colors shadow-xl"
                     >
                         Cuéntanos tu idea
                     </Link>

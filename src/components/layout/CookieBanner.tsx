@@ -73,7 +73,7 @@ export default function CookieBanner() {
                         </button>
                         <button
                             onClick={handleAccept}
-                            className="px-5 py-2.5 bg-[#b38f4d] hover:bg-[#c5a059] text-white rounded-xl text-xs font-semibold shadow-md shadow-primary/10 hover:shadow-lg hover:shadow-primary/20 transition-all duration-300"
+                            className="px-5 py-2.5 bg-primary hover:bg-primary-hover text-white rounded-xl text-xs font-semibold shadow-md shadow-primary/10 hover:shadow-lg hover:shadow-primary/20 transition-all duration-300"
                         >
                             Aceptar cookies
                         </button>

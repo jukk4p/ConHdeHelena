@@ -1,5 +1,3 @@
-import { Metadata } from 'next';
-
 export default function JsonLd() {
   const businessSchema = {
     "@context": "https://schema.org",

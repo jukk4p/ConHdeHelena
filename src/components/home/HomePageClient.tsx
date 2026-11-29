@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 import { motion, useScroll, useTransform } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight, Sparkles } from "lucide-react";
 
 const HeroScene = dynamic(() => import("./HeroScene"), { ssr: false });
 
@@ -16,8 +16,14 @@ interface FeaturedProduct {
     image_url: string;
 }
 
+// Sube las fotos a public/images/galeria/ y añade cada una aquí.
+const DELIVERED_GALLERY: { src: string; alt: string }[] = [
+    { src: "/images/galeria/Bola-Navidad-Adrian-Dario.jpg", alt: "Bolas de Navidad personalizadas con los nombres Adrián y Darío" },
+];
+
 export default function HomePageClient({ featuredProducts = [] }: { featuredProducts?: FeaturedProduct[] }) {
     const containerRef = useRef<HTMLDivElement>(null);
+    const galleryScrollRef = useRef<HTMLDivElement>(null);
     const [showVideo, setShowVideo] = useState(false);
     const { scrollYProgress } = useScroll({
         target: containerRef,
@@ -26,6 +32,13 @@ export default function HomePageClient({ featuredProducts = [] }: { featuredProd
 
     const heroY = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
     const heroOpacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
+
+    const scrollGallery = (direction: "left" | "right") => {
+        const el = galleryScrollRef.current;
+        if (!el) return;
+        const amount = el.clientWidth * 0.8;
+        el.scrollBy({ left: direction === "left" ? -amount : amount, behavior: "smooth" });
+    };
 
     return (
         <div ref={containerRef} className="relative w-full overflow-hidden">
@@ -52,7 +65,7 @@ export default function HomePageClient({ featuredProducts = [] }: { featuredProd
 
                     <h1 className="font-serif text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight text-foreground leading-[1.1]">
                         El arte de crear <br />
-                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary-hover italic font-light">magia</span> en cada detalle.
+                        <span className="text-primary italic font-light">magia</span> en cada detalle.
                     </h1>
 
                     <p className="text-lg md:text-xl text-foreground/70 max-w-2xl mx-auto font-light leading-relaxed">
@@ -172,18 +185,82 @@ export default function HomePageClient({ featuredProducts = [] }: { featuredProd
                 </section>
             )}
 
+            {/* Galería de Entregas */}
+            {DELIVERED_GALLERY.length > 0 && (
+                <section className="relative z-10 py-32 bg-surface overflow-hidden">
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div className="flex justify-between items-end mb-16">
+                            <motion.h2
+                                initial={{ opacity: 0, y: 20 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ duration: 0.8 }}
+                                className="font-serif text-4xl md:text-5xl font-bold text-foreground"
+                            >
+                                Entregado
+                                <br /><span className="text-primary italic font-light">con cariño</span>
+                            </motion.h2>
+                            <div className="hidden sm:flex items-center space-x-3">
+                                <button
+                                    type="button"
+                                    onClick={() => scrollGallery("left")}
+                                    aria-label="Anterior"
+                                    className="w-12 h-12 rounded-full border border-foreground/10 flex items-center justify-center hover:bg-foreground/5 transition-colors"
+                                >
+                                    <ArrowLeft className="w-5 h-5" />
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => scrollGallery("right")}
+                                    aria-label="Siguiente"
+                                    className="w-12 h-12 rounded-full border border-foreground/10 flex items-center justify-center hover:bg-foreground/5 transition-colors"
+                                >
+                                    <ArrowRight className="w-5 h-5" />
+                                </button>
+                            </div>
+                        </div>
+
+                        <div
+                            ref={galleryScrollRef}
+                            className="flex gap-6 overflow-x-auto snap-x snap-mandatory scrollbar-none -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8"
+                        >
+                            {DELIVERED_GALLERY.map((photo, index) => (
+                                <motion.div
+                                    key={photo.src}
+                                    initial={{ opacity: 0, y: 20 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={{ once: true }}
+                                    transition={{ duration: 0.6, delay: index * 0.05 }}
+                                    className="snap-start shrink-0 w-[75%] sm:w-[40%] lg:w-[28%]"
+                                >
+                                    <div className="aspect-[4/5] bg-foreground/5 rounded-2xl overflow-hidden relative">
+                                        <Image
+                                            src={photo.src}
+                                            alt={photo.alt}
+                                            fill
+                                            sizes="(max-width: 768px) 75vw, (max-width: 1024px) 40vw, 28vw"
+                                            className="object-cover"
+                                        />
+                                    </div>
+                                </motion.div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            )}
+
             {/* CTA Section */}
             <section className="relative z-10 py-32 bg-foreground text-background">
                 <div className="max-w-7xl mx-auto px-4 text-center">
                     <h2 className="font-serif text-4xl md:text-6xl font-bold mb-8">
-                        Hagamos algo <span className="italic text-primary font-light">especial</span>
+                        Hagamos algo <span className="italic text-brand font-light">especial</span>
                     </h2>
                     <p className="text-background/70 max-w-2xl mx-auto mb-12 text-lg">
                         Si tienes una idea en mente o quieres que diseñemos algo desde cero para esa persona especial.
                     </p>
                     <Link
                         href="/contacto"
-                        className="inline-flex items-center bg-primary text-white px-10 py-5 rounded-full text-lg font-medium hover:bg-primary-hover transition-colors shadow-xl shadow-primary/20"
+                        className="inline-flex items-center bg-primary text-white px-10 py-5 rounded-full text-lg font-medium hover:bg-primary-hover transition-colors shadow-xl"
                     >
                         Cuéntanos tu idea
                     </Link>

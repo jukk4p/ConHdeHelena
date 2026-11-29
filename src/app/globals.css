@@ -10,8 +10,8 @@
   --color-foreground-light: #1a1a1a;
   --color-foreground-dark: #fcfcfc;
 
-  --color-primary: #c5a059;
-  --color-primary-hover: #b38f4d;
+  --color-primary: #a51d4f;
+  --color-primary-hover: #82173e;
 
   --color-secondary: #8c7a6b;
 
@@ -19,8 +19,17 @@
   --color-foreground: var(--foreground);
   --color-surface: var(--surface);
 
-  --font-sans: var(--font-outfit), system-ui, sans-serif;
-  --font-serif: var(--font-lora), Georgia, serif;
+  /* Boutique Artesanal Editorial — nuevos tokens (Fase 1).
+     Conviven con los de arriba hasta que la Fase 2 migre cada página. */
+  --color-cream: #faf7f5;
+  --color-sand: #f2ebe5;
+  --color-charcoal: #2c2523;
+  --color-muted: #6e625f;
+  --color-brand: #ffc2ce;
+  --color-brand-dark: #a8243e;
+
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-serif: var(--font-cormorant), Georgia, serif;
 }
 
 :root {
@@ -35,6 +44,10 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 @utility glass {

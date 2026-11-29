@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { X, User, Phone, Tag, AlignLeft, Calendar, Link as LinkIcon, AlertCircle } from 'lucide-react'
+import { X, User, Phone, Tag, Calendar, Link as LinkIcon, AlertCircle } from 'lucide-react'
 import { createOrder } from './actions'
 
 interface Product {

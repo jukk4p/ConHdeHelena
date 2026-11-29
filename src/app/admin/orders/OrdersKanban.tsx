@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/utils/supabase/client'
-import { Clock, Hammer, Truck, CheckCircle2, Phone, Sparkles, ChevronDown, Plus, Trash2 } from 'lucide-react'
+import { Clock, Hammer, Truck, CheckCircle2, Phone, ChevronDown, Plus, Trash2 } from 'lucide-react'
 import OrderFormModal from './OrderFormModal'
 import { deleteOrder } from './actions'
 

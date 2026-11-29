@@ -1,7 +1,7 @@
 "use client";
 
 import { Canvas } from "@react-three/fiber";
-import { Float, Sparkles } from "@react-three/drei";
+import { Sparkles } from "@react-three/drei";
 
 function HeroAnimation() {
     return (
@@ -10,22 +10,22 @@ function HeroAnimation() {
             <mesh position={[0, 0, -2]}>
                 <sphereGeometry args={[1.5, 32, 32]} />
                 <meshStandardMaterial
-                    color="#C5A059"
-                    emissive="#C5A059"
+                    color="#FFC2CE"
+                    emissive="#FFC2CE"
                     emissiveIntensity={1}
                     transparent
                     opacity={0.15}
                 />
             </mesh>
 
-            {/* Glowing gold dust particles using Instanced Sparkles for high performance */}
-            <Sparkles 
-                count={120} 
-                scale={[16, 16, 12]} 
-                size={3.5} 
-                speed={0.4} 
-                opacity={0.8} 
-                color="#C5A059" 
+            {/* Glowing brand-pink dust particles using Instanced Sparkles for high performance */}
+            <Sparkles
+                count={120}
+                scale={[16, 16, 12]}
+                size={3.5}
+                speed={0.4}
+                opacity={0.8}
+                color="#FFC2CE"
                 noise={1}
             />
         </group>
@@ -37,7 +37,7 @@ export default function HeroScene() {
         <div className="absolute inset-0 -z-10 pointer-events-none opacity-100 overflow-hidden">
             <Canvas camera={{ position: [0, 0, 10], fov: 40 }}>
                 <ambientLight intensity={1.2} />
-                <pointLight position={[5, 10, 10]} intensity={4} color="#C5A059" />
+                <pointLight position={[5, 10, 10]} intensity={4} color="#FFC2CE" />
                 <pointLight position={[-5, -10, -10]} intensity={2} color="#8c7a6b" />
                 <HeroAnimation />
             </Canvas>

@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, ShoppingBag, Minus, Plus, Phone } from "lucide-react";
+import { X, ShoppingBag, Minus, Plus } from "lucide-react";
 import { createClient } from "@/utils/supabase/client";
 
 // Official WhatsApp logo SVG
@@ -165,6 +165,7 @@ export default function OrderModal({ product, isOpen, onClose }: OrderModalProps
                                     </span>
                                 </div>
                                 <button
+                                    type="button"
                                     onClick={onClose}
                                     className="absolute top-6 right-6 p-2 rounded-full hover:bg-foreground/6 text-foreground/40 hover:text-foreground transition-all"
                                     aria-label="Cerrar"
@@ -177,11 +178,13 @@ export default function OrderModal({ product, isOpen, onClose }: OrderModalProps
                             <div className="px-8 py-6 space-y-5">
                                 {/* Name */}
                                 <div className="space-y-2">
-                                    <label className="text-sm font-semibold text-foreground/70">
+                                    <label htmlFor="order-name" className="text-sm font-semibold text-foreground/70">
                                         Tu nombre <span className="text-primary">*</span>
                                     </label>
                                     <input
+                                        id="order-name"
                                         type="text"
+                                        autoComplete="name"
                                         value={name}
                                         onChange={(e) => setName(e.target.value)}
                                         placeholder="¿Cómo te llamamos?"
@@ -191,11 +194,13 @@ export default function OrderModal({ product, isOpen, onClose }: OrderModalProps
 
                                 {/* Phone */}
                                 <div className="space-y-2">
-                                    <label className="text-sm font-semibold text-foreground/70">
+                                    <label htmlFor="order-phone" className="text-sm font-semibold text-foreground/70">
                                         WhatsApp <span className="text-primary">*</span>
                                     </label>
                                     <input
+                                        id="order-phone"
                                         type="tel"
+                                        autoComplete="tel"
                                         value={phone}
                                         onChange={(e) => setPhone(e.target.value)}
                                         placeholder="600 000 000"
@@ -210,16 +215,20 @@ export default function OrderModal({ product, isOpen, onClose }: OrderModalProps
                                     </label>
                                     <div className="flex items-center gap-4">
                                         <button
+                                            type="button"
                                             onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                                            aria-label="Reducir cantidad"
                                             className="w-10 h-10 rounded-full border border-foreground/12 flex items-center justify-center hover:border-primary hover:text-primary transition-all active:scale-95"
                                         >
                                             <Minus className="w-4 h-4" />
                                         </button>
-                                        <span className="text-2xl font-serif font-bold text-foreground w-8 text-center">
+                                        <span className="text-2xl font-serif font-bold text-foreground w-8 text-center" aria-live="polite">
                                             {quantity}
                                         </span>
                                         <button
+                                            type="button"
                                             onClick={() => setQuantity((q) => q + 1)}
+                                            aria-label="Aumentar cantidad"
                                             className="w-10 h-10 rounded-full border border-foreground/12 flex items-center justify-center hover:border-primary hover:text-primary transition-all active:scale-95"
                                         >
                                             <Plus className="w-4 h-4" />
@@ -234,11 +243,12 @@ export default function OrderModal({ product, isOpen, onClose }: OrderModalProps
 
                                 {/* Note */}
                                 <div className="space-y-2">
-                                    <label className="text-sm font-semibold text-foreground/70">
+                                    <label htmlFor="order-note" className="text-sm font-semibold text-foreground/70">
                                         Nota o personalización{" "}
                                         <span className="text-foreground/30 font-normal">(opcional)</span>
                                     </label>
                                     <textarea
+                                        id="order-note"
                                         value={note}
                                         onChange={(e) => setNote(e.target.value)}
                                         placeholder="Texto a grabar, fecha especial, color preferido…"

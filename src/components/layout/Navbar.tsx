@@ -4,8 +4,7 @@ import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import Image from "next/image";
-import LogoSVG from "./LogoSVG";
-import { Menu, X, ArrowRight, User } from "lucide-react";
+import { X, ArrowRight, User } from "lucide-react";
 import { InstagramIcon, TikTokIcon, YoutubeIcon } from "./SocialIcons";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -116,7 +115,7 @@ export default function Navbar() {
                     <div className="md:hidden flex items-center relative z-50">
                         <button
                             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                            className="p-2 text-foreground hover:text-primary transition-all duration-300 focus:outline-none"
+                            className="p-2 text-foreground hover:text-primary transition-all duration-300 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                             aria-label="Toggle Navigation"
                         >
                             <div className="w-8 h-8 flex flex-col justify-center items-center space-y-1.5">

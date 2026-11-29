@@ -1,8 +1,9 @@
 "use client";
 
+import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles } from "lucide-react";
 import CartButton from "@/components/shop/CartButton";
 
@@ -15,7 +16,21 @@ interface Product {
     image_url?: string;
 }
 
+const TODOS = "Todos";
+
 export default function ProductosClient({ products = [] }: { products?: Product[] }) {
+    const [activeCategory, setActiveCategory] = useState<string>(TODOS);
+
+    const categories = useMemo(() => {
+        const unique = Array.from(new Set(products.map((p) => p.category).filter(Boolean)));
+        return [TODOS, ...unique];
+    }, [products]);
+
+    const filteredProducts = useMemo(() => {
+        if (activeCategory === TODOS) return products;
+        return products.filter((p) => p.category === activeCategory);
+    }, [products, activeCategory]);
+
     const getProductImage = (product: Product) => {
         return product.image_url || `/images/assets/${product.img}`;
     };
@@ -57,23 +72,45 @@ export default function ProductosClient({ products = [] }: { products?: Product[
             {/* Product Grid */}
             <section className="py-24">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    {categories.length > 2 && (
+                        <div className="flex flex-wrap items-center justify-center gap-3 mb-16">
+                            {categories.map((category) => {
+                                const isActive = category === activeCategory;
+                                return (
+                                    <button
+                                        key={category}
+                                        type="button"
+                                        onClick={() => setActiveCategory(category)}
+                                        className={`px-5 py-2.5 rounded-full text-sm font-medium border transition-colors duration-200 ${
+                                            isActive
+                                                ? "bg-primary text-white border-primary"
+                                                : "bg-transparent text-foreground/70 border-foreground/10 hover:bg-foreground/5 hover:text-foreground"
+                                        }`}
+                                    >
+                                        {category}
+                                    </button>
+                                );
+                            })}
+                        </div>
+                    )}
+
                     <motion.div
-                        initial={{ opacity: 0, y: 40 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.8 }}
+                        layout
+                        transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1] }}
                         className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-16"
                     >
-                        {products.map((product, i) => (
+                        <AnimatePresence mode="popLayout">
+                        {filteredProducts.map((product, i) => (
                             <motion.div
                                 key={product.id}
+                                layout
                                 initial={{ opacity: 0, y: 20 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ delay: i * 0.1 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                exit={{ opacity: 0, scale: 0.95 }}
+                                transition={{ duration: 0.3, delay: i * 0.04 }}
                             >
                                 {/* Image — navigates to product detail */}
-                                <Link href={`/productos/${product.id}`} className="group block outline-none">
+                                <Link href={`/productos/${product.id}`} className="group block outline-none rounded-3xl focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4">
                                     <motion.div
                                         whileHover={{
                                             rotateY: 10,
@@ -104,9 +141,9 @@ export default function ProductosClient({ products = [] }: { products?: Product[
                                 <div className="flex items-center justify-between gap-4 px-2 mt-1">
                                     <Link href={`/productos/${product.id}`} className="group flex-1 min-w-0">
                                         <div className="space-y-1">
-                                            <h3 className="font-serif text-2xl font-bold text-foreground group-hover:text-primary transition-colors truncate">
+                                            <h2 className="font-serif text-2xl font-bold text-foreground group-hover:text-primary transition-colors truncate">
                                                 {product.title}
-                                            </h3>
+                                            </h2>
                                             <div className="flex gap-3 items-center">
                                                 <span className="text-primary font-serif italic text-sm">{product.category}</span>
                                                 <span className="text-foreground/30 text-xs">·</span>
@@ -120,7 +157,14 @@ export default function ProductosClient({ products = [] }: { products?: Product[
                                 </div>
                             </motion.div>
                         ))}
+                        </AnimatePresence>
                     </motion.div>
+
+                    {filteredProducts.length === 0 && (
+                        <p className="text-center text-foreground/60 py-16">
+                            No hay piezas en esta categoría todavía.
+                        </p>
+                    )}
                 </div>
             </section>
         </div>

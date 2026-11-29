@@ -31,7 +31,7 @@ export default function ProductDetailClient({ product }: { product: Product }) {
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32">
                 <Link
                     href="/productos"
-                    className="inline-flex items-center text-foreground/50 hover:text-primary transition-colors mb-12 group"
+                    className="inline-flex items-center text-foreground/70 hover:text-primary transition-colors mb-12 group"
                 >
                     <ArrowLeft className="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" />
                     Volver a la colección
@@ -77,13 +77,13 @@ export default function ProductDetailClient({ product }: { product: Product }) {
                         </div>
 
                         <div className="space-y-6">
-                            <p className="text-lg text-foreground/70 font-light leading-relaxed">
+                            <p className="text-lg text-foreground/80 font-light leading-relaxed">
                                 {product.description}
                             </p>
 
                             {product.details && product.details.length > 0 && (
                                 <div className="space-y-4 pt-4">
-                                    <h3 className="font-serif text-xl font-bold">Detalles del producto</h3>
+                                    <h2 className="font-serif text-xl font-bold">Detalles del producto</h2>
                                     <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                         {product.details.map((detail: string, idx: number) => (
                                             <li key={idx} className="flex items-center text-foreground/60 text-sm">
@@ -121,7 +121,7 @@ export default function ProductDetailClient({ product }: { product: Product }) {
                         />
 
                         <div className="bg-surface p-8 rounded-3xl border border-foreground/5 space-y-4">
-                            <h4 className="font-serif text-lg font-bold italic">Pieza única y personalizada</h4>
+                            <h3 className="font-serif text-lg font-bold italic">Pieza única y personalizada</h3>
                             <p className="text-sm text-foreground/60 leading-relaxed font-light">
                                 Al ser un producto artesanal, los acabados y tonos de la madera o resina pueden variar ligeramente, haciendo que tu pieza sea verdaderamente única en el mundo.
                             </p>

@@ -2,10 +2,8 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import LogoSVG from "./LogoSVG";
-import { Instagram, Mail, MapPin, Phone, Youtube, Music2 } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import { InstagramIcon, TikTokIcon, YoutubeIcon } from "./SocialIcons";
-import { motion } from "framer-motion";
 
 export default function Footer() {
     return (
@@ -103,7 +101,7 @@ export default function Footer() {
                         </Link>
                     </div>
 
-                    <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0 text-sm text-foreground/50">
+                    <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0 text-sm text-foreground/70">
                         <p>© {new Date().getFullYear()} ConhdeHelena. Todos los derechos reservados.</p>
                         <div className="flex space-x-6">
                             <a href="https://www.instagram.com/conh_dehelena" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors" aria-label="Instagram">
