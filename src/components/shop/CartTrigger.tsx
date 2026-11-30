@@ -11,7 +11,7 @@ export default function CartTrigger({ className = "" }: { className?: string }) 
             type="button"
             onClick={openCart}
             aria-label={totalItems > 0 ? `Ver carrito (${totalItems} ${totalItems === 1 ? "artículo" : "artículos"})` : "Ver carrito"}
-            className={`relative p-2 text-foreground/70 hover:text-primary transition-colors duration-300 ${className}`}
+            className={`relative p-2 flex items-center justify-center text-foreground/70 hover:text-primary transition-colors duration-300 ${className}`}
         >
             <ShoppingBag className="w-5 h-5" />
             {totalItems > 0 && (

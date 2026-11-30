@@ -78,7 +78,7 @@ export default function Navbar() {
                                 initial={{ x: -20, opacity: 0 }}
                                 animate={{ x: 0, opacity: 1 }}
                                 transition={{ delay: 0.4, duration: 0.8, ease: "easeOut" }}
-                                className="font-serif text-2xl font-normal tracking-tight text-foreground"
+                                className="font-serif text-2xl font-normal tracking-tight text-foreground leading-none"
                             >
                                 ConhdeHelena
                             </motion.span>
@@ -121,27 +121,27 @@ export default function Navbar() {
                             className="p-2 text-foreground hover:text-primary transition-all duration-300 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                             aria-label="Toggle Navigation"
                         >
-                            <div className="w-8 h-8 flex flex-col justify-center items-center space-y-1.5">
+                            <div className="w-5 h-5 flex flex-col justify-center items-center space-y-1">
                                 <motion.span
                                     animate={{
                                         rotate: isMobileMenuOpen ? 45 : 0,
-                                        y: isMobileMenuOpen ? 8 : 0,
-                                        width: isMobileMenuOpen ? "2rem" : "1.5rem"
+                                        y: isMobileMenuOpen ? 5 : 0,
+                                        width: isMobileMenuOpen ? "1.25rem" : "0.875rem"
                                     }}
                                     className="block h-0.5 bg-current rounded-full transition-all"
                                 />
                                 <motion.span
                                     animate={{
                                         opacity: isMobileMenuOpen ? 0 : 1,
-                                        x: isMobileMenuOpen ? 20 : 0
+                                        x: isMobileMenuOpen ? 12 : 0
                                     }}
-                                    className="block w-8 h-0.5 bg-current rounded-full transition-all"
+                                    className="block w-5 h-0.5 bg-current rounded-full transition-all"
                                 />
                                 <motion.span
                                     animate={{
                                         rotate: isMobileMenuOpen ? -45 : 0,
-                                        y: isMobileMenuOpen ? -8 : 0,
-                                        width: isMobileMenuOpen ? "2rem" : "1.5rem"
+                                        y: isMobileMenuOpen ? -5 : 0,
+                                        width: isMobileMenuOpen ? "1.25rem" : "0.875rem"
                                     }}
                                     className="block h-0.5 bg-current rounded-full transition-all"
                                 />
