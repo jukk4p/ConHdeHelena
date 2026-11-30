@@ -46,20 +46,23 @@ ALTER TABLE public.orders ENABLE ROW LEVEL SECURITY;
 -- 2026-11-30): cualquier cuenta de cliente podía leer y editar todos los
 -- pedidos, productos y mensajes de contacto de todo el mundo. La condición
 -- correcta es siempre contra `profiles.role = 'admin'`.
+--
+-- OJO 2: tampoco pongas ese EXISTS inline contra `public.profiles` aquí.
+-- Para combinar esta policy (FOR ALL) por OR con la de lectura pública,
+-- Postgres evalúa igual esta subconsulta para el rol `anon`, y como `anon`
+-- no tiene grant de SELECT sobre `profiles`, toda lectura pública fallaba
+-- con "permission denied for table profiles" (bug real, 2026-11-30: rompía
+-- la home y /productos para cualquier visitante). `is_admin()` ya existe en
+-- el proyecto como SECURITY DEFINER — úsalo en su lugar, nunca el EXISTS
+-- inline, para que anon no necesite privilegios sobre `profiles`.
 CREATE POLICY "Solo el admin gestiona productos" ON public.products
-  FOR ALL USING (
-    EXISTS (SELECT 1 FROM public.profiles WHERE profiles.id = auth.uid() AND profiles.role = 'admin')
-  );
+  FOR ALL USING (is_admin());
 
 CREATE POLICY "Solo el admin gestiona mensajes" ON public.contact_messages
-  FOR ALL USING (
-    EXISTS (SELECT 1 FROM public.profiles WHERE profiles.id = auth.uid() AND profiles.role = 'admin')
-  );
+  FOR ALL USING (is_admin());
 
 CREATE POLICY "Solo el admin gestiona pedidos" ON public.orders
-  FOR ALL USING (
-    EXISTS (SELECT 1 FROM public.profiles WHERE profiles.id = auth.uid() AND profiles.role = 'admin')
-  );
+  FOR ALL USING (is_admin());
 
 -- Políticas para lectura pública o creación desde la web
 -- 1. Los usuarios anónimos pueden ver los productos activos
@@ -114,13 +117,10 @@ ALTER TABLE public.invoices ENABLE ROW LEVEL SECURITY;
 -- cliente, un dato más sensible que lo que ya hay en `orders`, así que
 -- NO reutilizamos la política genérica "autenticados" de otras tablas
 -- (eso dejaría a cualquier cliente registrado leer facturas ajenas).
+-- Usa is_admin() (ver nota en la sección de políticas de arriba), no el
+-- EXISTS inline contra profiles.
 CREATE POLICY "Solo el admin gestiona facturas" ON public.invoices
-  FOR ALL USING (
-    EXISTS (
-      SELECT 1 FROM public.profiles
-      WHERE profiles.id = auth.uid() AND profiles.role = 'admin'
-    )
-  );
+  FOR ALL USING (is_admin());
 
 -- ==========================================
 -- CONFIGURACIÓN DE STORAGE (ALMACENAMIENTO)
@@ -141,27 +141,16 @@ CREATE POLICY "Permitir lectura pública de imágenes" ON storage.objects
 -- 4. Crear políticas de administración solo para el admin
 -- (igual que con las tablas de arriba: "authenticated" = cualquier cliente
 -- registrado, así que subir/editar/borrar imágenes del catálogo debe
--- exigir profiles.role = 'admin', no solo estar logueado).
+-- exigir profiles.role = 'admin', no solo estar logueado). Usa is_admin(),
+-- no el EXISTS inline contra profiles (ver nota más arriba).
 CREATE POLICY "Solo el admin sube imágenes" ON storage.objects
-  FOR INSERT WITH CHECK (
-    bucket_id = 'products' AND EXISTS (
-      SELECT 1 FROM public.profiles WHERE profiles.id = auth.uid() AND profiles.role = 'admin'
-    )
-  );
+  FOR INSERT WITH CHECK (bucket_id = 'products' AND is_admin());
 
 CREATE POLICY "Solo el admin actualiza imágenes" ON storage.objects
-  FOR UPDATE USING (
-    bucket_id = 'products' AND EXISTS (
-      SELECT 1 FROM public.profiles WHERE profiles.id = auth.uid() AND profiles.role = 'admin'
-    )
-  );
+  FOR UPDATE USING (bucket_id = 'products' AND is_admin());
 
 CREATE POLICY "Solo el admin borra imágenes" ON storage.objects
-  FOR DELETE USING (
-    bucket_id = 'products' AND EXISTS (
-      SELECT 1 FROM public.profiles WHERE profiles.id = auth.uid() AND profiles.role = 'admin'
-    )
-  );
+  FOR DELETE USING (bucket_id = 'products' AND is_admin());
 
 -- ==========================================
 -- PERFILES (public.profiles) — prevenir auto-ascenso a admin
