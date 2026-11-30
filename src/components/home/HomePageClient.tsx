@@ -1,8 +1,8 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Sparkles } from "lucide-react";
@@ -17,14 +17,29 @@ interface FeaturedProduct {
 }
 
 // Sube las fotos a public/images/galeria/ y añade cada una aquí.
-const DELIVERED_GALLERY: { src: string; alt: string }[] = [
-    { src: "/images/galeria/Bola-Navidad-Adrian-Dario.jpg", alt: "Bolas de Navidad personalizadas con los nombres Adrián y Darío" },
+const DELIVERED_GALLERY: { src: string; alt: string; title: string; description: string; width: number; height: number }[] = [
+    {
+        src: "/images/galeria/Bola-Navidad-Adrian-Dario.jpg",
+        alt: "Bolas de Navidad personalizadas con los nombres Adrián y Darío",
+        title: "Bolas de Navidad personalizadas",
+        description: "Para Adrián y Darío: una bola de cristal con nieve y copos dorados por cada nombre, para guardar su primera Navidad.",
+        width: 800,
+        height: 480,
+    },
+    {
+        src: "/images/galeria/Espejo-Boda-Daniel-Irene.jpg",
+        alt: "Espejo personalizado para la boda de Daniel e Irene, con la frase \"Este espejo no miente, ¡hoy estás radiante!\"",
+        title: "Espejo personalizado para boda",
+        description: "Para Daniel e Irene: un espejo de pie grabado con \"Este espejo no miente, ¡hoy estás radiante!\", para dar la bienvenida a sus invitados.",
+        width: 1200,
+        height: 1600,
+    },
 ];
 
 export default function HomePageClient({ featuredProducts = [] }: { featuredProducts?: FeaturedProduct[] }) {
     const containerRef = useRef<HTMLDivElement>(null);
-    const galleryScrollRef = useRef<HTMLDivElement>(null);
     const [showVideo, setShowVideo] = useState(false);
+    const [galleryIndex, setGalleryIndex] = useState(0);
     const { scrollYProgress } = useScroll({
         target: containerRef,
         offset: ["start start", "end start"],
@@ -33,12 +48,22 @@ export default function HomePageClient({ featuredProducts = [] }: { featuredProd
     const heroY = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
     const heroOpacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
 
-    const scrollGallery = (direction: "left" | "right") => {
-        const el = galleryScrollRef.current;
-        if (!el) return;
-        const amount = el.clientWidth * 0.8;
-        el.scrollBy({ left: direction === "left" ? -amount : amount, behavior: "smooth" });
+    const goToGallerySlide = (direction: "left" | "right") => {
+        setGalleryIndex((current) => {
+            const total = DELIVERED_GALLERY.length;
+            return direction === "left"
+                ? (current - 1 + total) % total
+                : (current + 1) % total;
+        });
     };
+
+    useEffect(() => {
+        if (DELIVERED_GALLERY.length < 2) return;
+        const timer = setInterval(() => {
+            setGalleryIndex((current) => (current + 1) % DELIVERED_GALLERY.length);
+        }, 6000);
+        return () => clearInterval(timer);
+    }, [galleryIndex]);
 
     return (
         <div ref={containerRef} className="relative w-full overflow-hidden">
@@ -239,7 +264,7 @@ export default function HomePageClient({ featuredProducts = [] }: { featuredProd
                                 <div className="hidden sm:flex items-center space-x-3">
                                     <button
                                         type="button"
-                                        onClick={() => scrollGallery("left")}
+                                        onClick={() => goToGallerySlide("left")}
                                         aria-label="Anterior"
                                         className="w-12 h-12 rounded-full border border-foreground/10 flex items-center justify-center hover:bg-foreground/5 transition-colors"
                                     >
@@ -247,7 +272,7 @@ export default function HomePageClient({ featuredProducts = [] }: { featuredProd
                                     </button>
                                     <button
                                         type="button"
-                                        onClick={() => scrollGallery("right")}
+                                        onClick={() => goToGallerySlide("right")}
                                         aria-label="Siguiente"
                                         className="w-12 h-12 rounded-full border border-foreground/10 flex items-center justify-center hover:bg-foreground/5 transition-colors"
                                     >
@@ -257,22 +282,24 @@ export default function HomePageClient({ featuredProducts = [] }: { featuredProd
                             )}
                         </div>
 
-                        {DELIVERED_GALLERY.length === 1 ? (
+                        <AnimatePresence mode="wait">
                             <motion.div
-                                initial={{ opacity: 0, y: 30 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ duration: 0.8 }}
+                                key={DELIVERED_GALLERY[galleryIndex].src}
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                exit={{ opacity: 0, y: -20 }}
+                                transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
                                 className="grid grid-cols-1 lg:grid-cols-5 gap-10 lg:gap-16 items-center"
                             >
-                                <div className="lg:col-span-3">
-                                    <div className="aspect-[5/3] bg-foreground/5 rounded-[2rem] overflow-hidden relative shadow-xl">
+                                <div className="lg:col-span-3 flex justify-center">
+                                    <div className="rounded-[2rem] overflow-hidden shadow-xl bg-foreground/5">
                                         <Image
-                                            src={DELIVERED_GALLERY[0].src}
-                                            alt={DELIVERED_GALLERY[0].alt}
-                                            fill
+                                            src={DELIVERED_GALLERY[galleryIndex].src}
+                                            alt={DELIVERED_GALLERY[galleryIndex].alt}
+                                            width={DELIVERED_GALLERY[galleryIndex].width}
+                                            height={DELIVERED_GALLERY[galleryIndex].height}
                                             sizes="(max-width: 1024px) 100vw, 60vw"
-                                            className="object-cover"
+                                            className="w-auto h-auto max-h-[32rem] max-w-full"
                                         />
                                     </div>
                                 </div>
@@ -281,38 +308,45 @@ export default function HomePageClient({ featuredProducts = [] }: { featuredProd
                                         Pieza entregada
                                     </span>
                                     <h3 className="font-serif text-2xl md:text-3xl font-bold text-foreground">
-                                        Bolas de Navidad personalizadas
+                                        {DELIVERED_GALLERY[galleryIndex].title}
                                     </h3>
                                     <p className="text-foreground/70 font-light leading-relaxed">
-                                        Para Adrián y Darío: una bola de cristal con nieve y copos dorados por cada nombre, para guardar su primera Navidad.
+                                        {DELIVERED_GALLERY[galleryIndex].description}
                                     </p>
                                 </div>
                             </motion.div>
-                        ) : (
-                            <div
-                                ref={galleryScrollRef}
-                                className="flex gap-6 overflow-x-auto snap-x snap-mandatory scrollbar-none -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8"
-                            >
-                                {DELIVERED_GALLERY.map((photo, index) => (
-                                    <motion.div
-                                        key={photo.src}
-                                        initial={{ opacity: 0, y: 20 }}
-                                        whileInView={{ opacity: 1, y: 0 }}
-                                        viewport={{ once: true }}
-                                        transition={{ duration: 0.6, delay: index * 0.05 }}
-                                        className="snap-start shrink-0 w-[75%] sm:w-[45%] lg:w-[31%]"
-                                    >
-                                        <div className="aspect-[4/3] bg-foreground/5 rounded-2xl overflow-hidden relative">
-                                            <Image
-                                                src={photo.src}
-                                                alt={photo.alt}
-                                                fill
-                                                sizes="(max-width: 768px) 75vw, (max-width: 1024px) 45vw, 31vw"
-                                                className="object-cover"
-                                            />
-                                        </div>
-                                    </motion.div>
-                                ))}
+                        </AnimatePresence>
+
+                        {DELIVERED_GALLERY.length > 1 && (
+                            <div className="flex sm:hidden items-center justify-center gap-3 mt-8">
+                                <button
+                                    type="button"
+                                    onClick={() => goToGallerySlide("left")}
+                                    aria-label="Anterior"
+                                    className="w-11 h-11 rounded-full border border-foreground/10 flex items-center justify-center"
+                                >
+                                    <ArrowLeft className="w-4 h-4" />
+                                </button>
+                                <div className="flex items-center gap-2">
+                                    {DELIVERED_GALLERY.map((photo, index) => (
+                                        <button
+                                            key={photo.src}
+                                            type="button"
+                                            onClick={() => setGalleryIndex(index)}
+                                            aria-label={`Ir a la foto ${index + 1}`}
+                                            className={`h-2 rounded-full transition-all ${index === galleryIndex ? "w-6 bg-primary" : "w-2 bg-foreground/15"
+                                                }`}
+                                        />
+                                    ))}
+                                </div>
+                                <button
+                                    type="button"
+                                    onClick={() => goToGallerySlide("right")}
+                                    aria-label="Siguiente"
+                                    className="w-11 h-11 rounded-full border border-foreground/10 flex items-center justify-center"
+                                >
+                                    <ArrowRight className="w-4 h-4" />
+                                </button>
                             </div>
                         )}
                     </div>
