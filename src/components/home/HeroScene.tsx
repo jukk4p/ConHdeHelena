@@ -4,14 +4,14 @@ import { useEffect, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Sparkles } from "@react-three/drei";
 import * as THREE from "three";
-import { computeParallaxTarget } from "./hero-parallax";
+import { computeParallaxOffset, normalizePointer } from "./hero-parallax";
 
-const MAX_PARALLAX_SHIFT = 0.6; // world units at the nearest layer
+const MAX_PARALLAX_SHIFT = 0.6; // world units at the nearest layer (depthFactor 1)
 const DAMPING = 4;
 
-type PointerTarget = { rotationX: number; rotationY: number };
+type PointerTarget = { x: number; y: number };
 
-const CENTER_TARGET: PointerTarget = { rotationX: 0, rotationY: 0 };
+const CENTER_TARGET: PointerTarget = { x: 0, y: 0 };
 
 /**
  * One depth layer of ambient dust. `depthFactor` scales how far this layer
@@ -49,9 +49,10 @@ function DustLayer({
         const group = groupRef.current;
         if (!group || prefersReducedMotion) return;
 
-        const target = pointerTargetRef.current;
-        dampedXRef.current = THREE.MathUtils.damp(dampedXRef.current, target.rotationY * depthFactor, DAMPING, delta);
-        dampedYRef.current = THREE.MathUtils.damp(dampedYRef.current, -target.rotationX * depthFactor, DAMPING, delta);
+        const pointer = pointerTargetRef.current;
+        const offset = computeParallaxOffset(pointer.x, pointer.y, MAX_PARALLAX_SHIFT, depthFactor);
+        dampedXRef.current = THREE.MathUtils.damp(dampedXRef.current, offset.x, DAMPING, delta);
+        dampedYRef.current = THREE.MathUtils.damp(dampedYRef.current, offset.y, DAMPING, delta);
 
         group.position.x = position[0] + dampedXRef.current;
         group.position.y = position[1] + dampedYRef.current;
@@ -104,11 +105,7 @@ export default function HeroScene() {
         if (!canUseFineHover) return;
 
         const handlePointerMove = (event: PointerEvent) => {
-            const halfWidth = Math.max(window.innerWidth / 2, 1);
-            const halfHeight = Math.max(window.innerHeight / 2, 1);
-            const pointerX = (event.clientX - halfWidth) / halfWidth;
-            const pointerY = (event.clientY - halfHeight) / halfHeight;
-            pointerTargetRef.current = computeParallaxTarget(pointerX, pointerY, MAX_PARALLAX_SHIFT);
+            pointerTargetRef.current = normalizePointer(event.clientX, event.clientY, window.innerWidth, window.innerHeight);
         };
 
         const handlePointerLeaveWindow = () => {
@@ -179,8 +176,8 @@ export default function HeroScene() {
                     count={25}
                     size={2.5}
                     speed={0.6}
-                    opacity={0.7}
-                    color="#ffffff"
+                    opacity={0.75}
+                    color="#A51D4F"
                     prefersReducedMotion={prefersReducedMotion}
                     pointerTargetRef={pointerTargetRef}
                 />
