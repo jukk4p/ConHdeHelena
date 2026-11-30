@@ -9,7 +9,7 @@ import { X, Plus, Minus, ShoppingBag, Trash2, CheckCircle2 } from "lucide-react"
 import { useCart } from "@/context/CartContext";
 import { createClient } from "@/utils/supabase/client";
 
-const WHATSAPP_NUMBER = "34678973988";
+const WHATSAPP_NUMBER = "34611027661";
 
 function WhatsAppIcon({ className }: { className?: string }) {
     return (

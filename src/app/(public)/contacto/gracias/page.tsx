@@ -22,7 +22,7 @@ export default function GraciasPage() {
                 <div className="space-y-4">
                     <h1 className="font-serif text-4xl font-bold text-foreground">¡Mensaje Recibido!</h1>
                     <p className="text-foreground/70 font-light leading-relaxed text-lg">
-                        Gracias por confiar en nosotros para tu idea. Hemos recibido tus detalles y Elena te responderá personalmente en menos de 24 horas.
+                        Gracias por confiar en nosotros para tu idea. Hemos recibido tus detalles y te responderemos personalmente en menos de 24 horas.
                     </p>
                 </div>
 

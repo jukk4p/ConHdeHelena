@@ -65,7 +65,7 @@ export default function CondicionesCompraPage() {
                     <section className="space-y-3">
                         <h2 className="font-serif text-2xl font-semibold text-foreground">4. Garantía ante Roturas de Transporte</h2>
                         <p>
-                            Si tu paquete llega dañado o roto debido al transporte, debes notificárnoslo dentro de las <strong>24 horas siguientes a la recepción</strong> adjuntando fotos del estado del embalaje y del producto a <strong>hola@conhdehelena.es</strong> o a nuestro WhatsApp (+34 678 973 988) para que podamos gestionar una reposición sin coste alguno para ti a la mayor brevedad.
+                            Si tu paquete llega dañado o roto debido al transporte, debes notificárnoslo dentro de las <strong>24 horas siguientes a la recepción</strong> adjuntando fotos del estado del embalaje y del producto a <strong>hola@conhdehelena.es</strong> o a nuestro WhatsApp (+34 611 02 76 61) para que podamos gestionar una reposición sin coste alguno para ti a la mayor brevedad.
                         </p>
                     </section>
 

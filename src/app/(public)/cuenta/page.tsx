@@ -2,7 +2,7 @@ import { createClient } from '@/utils/supabase/server'
 import { redirect } from 'next/navigation'
 import { Clock, Hammer, Truck, CheckCircle2, PackageSearch, MessageCircle } from 'lucide-react'
 
-const WHATSAPP_NUMBER = '34678973988'
+const WHATSAPP_NUMBER = '34611027661'
 
 const statusConfig = {
   pending: { label: 'Solicitud enviada', icon: Clock, color: 'bg-amber-50 text-amber-700 border-amber-200' },

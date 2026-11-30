@@ -32,7 +32,7 @@ interface OrderModalProps {
     onClose: () => void;
 }
 
-const WHATSAPP_NUMBER = "34678973988"; // Número real de ConhdeHelena
+const WHATSAPP_NUMBER = "34611027661"; // Número real de ConhdeHelena
 
 export default function OrderModal({ product, isOpen, onClose }: OrderModalProps) {
     const unitPrice = parseFloat(product.price.replace("€", "").trim());

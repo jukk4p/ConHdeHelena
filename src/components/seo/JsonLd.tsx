@@ -6,7 +6,7 @@ export default function JsonLd() {
     "image": "https://conhdehelena.es/images/logo_rosa.png",
     "@id": "https://conhdehelena.es",
     "url": "https://conhdehelena.es",
-    "telephone": "+34000000000",
+    "telephone": "+34611027661",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Sevilla",

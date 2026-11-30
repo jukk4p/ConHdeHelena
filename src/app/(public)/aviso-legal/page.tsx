@@ -28,7 +28,7 @@ export default function AvisoLegalPage() {
                             <li><strong>Actividad:</strong> Venta y personalización de artículos de regalo hechos a mano</li>
                             <li><strong>Domicilio:</strong> C/ Guadalhorce nº4, Bajo B, 41100 Coria del Río, Sevilla, España</li>
                             <li><strong>Email de contacto:</strong> hola@conhdehelena.es</li>
-                            <li><strong>Teléfono de contacto:</strong> +34 678 973 988</li>
+                            <li><strong>Teléfono de contacto:</strong> +34 611 02 76 61</li>
                         </ul>
                     </section>
 

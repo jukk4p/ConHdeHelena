@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { WhatsAppIcon } from "./SocialIcons";
 
-const WHATSAPP_NUMBER = "34678973988";
+const WHATSAPP_NUMBER = "34611027661";
 const DEFAULT_MESSAGE = "Hola, me gustaría hacer una consulta sobre vuestros regalos personalizados.";
 
 export default function WhatsAppButton() {

@@ -73,9 +73,9 @@ export default function Footer() {
                                 </a>
                             </li>
                             <li>
-                                <a href="https://wa.me/34678973988" target="_blank" rel="noopener noreferrer" className="flex items-center space-x-3 text-sm text-foreground/70 hover:text-primary transition-colors">
+                                <a href="https://wa.me/34611027661" target="_blank" rel="noopener noreferrer" className="flex items-center space-x-3 text-sm text-foreground/70 hover:text-primary transition-colors">
                                     <Phone className="w-4 h-4" />
-                                    <span>+34 678 973 988</span>
+                                    <span>+34 611 02 76 61</span>
                                 </a>
                             </li>
                             <li>
