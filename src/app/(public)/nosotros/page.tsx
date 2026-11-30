@@ -51,7 +51,7 @@ export default function NosotrosPage() {
                                 whileInView={{ opacity: 1, scale: 1 }}
                                 viewport={{ once: true }}
                                 transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-                                className="relative aspect-[3/2] rounded-[2rem] overflow-hidden bg-[#fdfcfb] border border-foreground/10 shadow-2xl"
+                                className="relative aspect-[4/3] rounded-[2rem] overflow-hidden bg-[#fdfcfb] border border-foreground/10 shadow-2xl"
                             >
                                 <div className="absolute inset-0 flex items-center justify-center overflow-hidden">
                                     <video
