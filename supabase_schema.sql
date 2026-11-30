@@ -39,15 +39,27 @@ ALTER TABLE public.products ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.contact_messages ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.orders ENABLE ROW LEVEL SECURITY;
 
--- Políticas de RLS para Admin (solo usuarios autenticados pueden leer y escribir)
-CREATE POLICY "Permitir todo a usuarios autenticados" ON public.products
-  FOR ALL USING (auth.role() = 'authenticated');
+-- Políticas de RLS para Admin
+-- OJO: NO uses `auth.role() = 'authenticated'` aquí. Eso es verdadero para
+-- CUALQUIER cliente que se registre en /cuenta/registro, no solo para el
+-- admin — así es como estuvo expuesto antes (auditoría de seguridad,
+-- 2026-11-30): cualquier cuenta de cliente podía leer y editar todos los
+-- pedidos, productos y mensajes de contacto de todo el mundo. La condición
+-- correcta es siempre contra `profiles.role = 'admin'`.
+CREATE POLICY "Solo el admin gestiona productos" ON public.products
+  FOR ALL USING (
+    EXISTS (SELECT 1 FROM public.profiles WHERE profiles.id = auth.uid() AND profiles.role = 'admin')
+  );
 
-CREATE POLICY "Permitir todo a usuarios autenticados" ON public.contact_messages
-  FOR ALL USING (auth.role() = 'authenticated');
+CREATE POLICY "Solo el admin gestiona mensajes" ON public.contact_messages
+  FOR ALL USING (
+    EXISTS (SELECT 1 FROM public.profiles WHERE profiles.id = auth.uid() AND profiles.role = 'admin')
+  );
 
-CREATE POLICY "Permitir todo a usuarios autenticados" ON public.orders
-  FOR ALL USING (auth.role() = 'authenticated');
+CREATE POLICY "Solo el admin gestiona pedidos" ON public.orders
+  FOR ALL USING (
+    EXISTS (SELECT 1 FROM public.profiles WHERE profiles.id = auth.uid() AND profiles.role = 'admin')
+  );
 
 -- Políticas para lectura pública o creación desde la web
 -- 1. Los usuarios anónimos pueden ver los productos activos
@@ -69,13 +81,8 @@ CREATE POLICY "Permitir insertar pedidos a anónimos" ON public.orders
 -- un pedido de invitado se queda en NULL y no aparece en ninguna cuenta.
 ALTER TABLE public.orders ADD COLUMN IF NOT EXISTS user_id UUID REFERENCES auth.users(id);
 
--- IMPORTANTE: si existe una política de SELECT en `orders` basada en
--- `profiles.phone` (coincidencia de teléfono autoeditable por el cliente),
--- hay que eliminarla manualmente desde el dashboard de Supabase
--- (Authentication > Policies > orders) antes de que esta entre en vigor,
--- porque ese campo lo puede cambiar cualquier usuario y dejaba ver pedidos
--- ajenos. Esta política nueva es la que debe quedar como única fuente de
--- verdad para que un cliente vea "sus" pedidos:
+-- Un cliente ve solo sus propios pedidos (por user_id, nunca por teléfono
+-- autodeclarado, que cualquiera puede escribir igual al de otro).
 CREATE POLICY "Los clientes ven solo sus propios pedidos" ON public.orders
   FOR SELECT USING (user_id = auth.uid());
 
@@ -131,12 +138,62 @@ ALTER TABLE storage.objects ENABLE ROW LEVEL SECURITY;
 CREATE POLICY "Permitir lectura pública de imágenes" ON storage.objects
   FOR SELECT USING (bucket_id = 'products');
 
--- 4. Crear políticas de administración para usuarios autenticados (Admin)
-CREATE POLICY "Permitir subida de imágenes a autenticados" ON storage.objects
-  FOR INSERT WITH CHECK (bucket_id = 'products' AND auth.role() = 'authenticated');
+-- 4. Crear políticas de administración solo para el admin
+-- (igual que con las tablas de arriba: "authenticated" = cualquier cliente
+-- registrado, así que subir/editar/borrar imágenes del catálogo debe
+-- exigir profiles.role = 'admin', no solo estar logueado).
+CREATE POLICY "Solo el admin sube imágenes" ON storage.objects
+  FOR INSERT WITH CHECK (
+    bucket_id = 'products' AND EXISTS (
+      SELECT 1 FROM public.profiles WHERE profiles.id = auth.uid() AND profiles.role = 'admin'
+    )
+  );
 
-CREATE POLICY "Permitir actualizar imágenes a autenticados" ON storage.objects
-  FOR UPDATE USING (bucket_id = 'products' AND auth.role() = 'authenticated');
+CREATE POLICY "Solo el admin actualiza imágenes" ON storage.objects
+  FOR UPDATE USING (
+    bucket_id = 'products' AND EXISTS (
+      SELECT 1 FROM public.profiles WHERE profiles.id = auth.uid() AND profiles.role = 'admin'
+    )
+  );
 
-CREATE POLICY "Permitir borrar imágenes a autenticados" ON storage.objects
-  FOR DELETE USING (bucket_id = 'products' AND auth.role() = 'authenticated');
+CREATE POLICY "Solo el admin borra imágenes" ON storage.objects
+  FOR DELETE USING (
+    bucket_id = 'products' AND EXISTS (
+      SELECT 1 FROM public.profiles WHERE profiles.id = auth.uid() AND profiles.role = 'admin'
+    )
+  );
+
+-- ==========================================
+-- PERFILES (public.profiles) — prevenir auto-ascenso a admin
+-- ==========================================
+-- La tabla `profiles` (id UUID -> auth.users, role TEXT default 'customer',
+-- full_name, phone, created_at) y su función `is_admin()` ya existen en el
+-- proyecto de Supabase y no se gestionan desde este archivo. Referencia de
+-- sus políticas actuales:
+--   "Admin puede ver todos los perfiles"   SELECT  USING (is_admin())
+--   "Los usuarios ven y editan su propio perfil"  ALL  USING (auth.uid() = id)
+--
+-- La segunda política permite a cualquier cliente hacer UPDATE de TODA su
+-- fila, columna `role` incluida — auditoría de seguridad (2026-11-30)
+-- confirmó en vivo que un cliente común podía hacer
+-- `update profiles set role = 'admin' where id = auth.uid()` y conseguir
+-- acceso de admin real. RLS es por fila, no por columna, así que no se
+-- arregla con otra policy: hace falta un trigger que bloquee el cambio de
+-- `role` salvo que quien lo pida ya sea admin.
+CREATE OR REPLACE FUNCTION public.prevent_role_self_escalation()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+AS $$
+BEGIN
+  IF NEW.role IS DISTINCT FROM OLD.role AND NOT is_admin() THEN
+    RAISE EXCEPTION 'No autorizado para cambiar el rol';
+  END IF;
+  RETURN NEW;
+END;
+$$;
+
+DROP TRIGGER IF EXISTS trg_prevent_role_self_escalation ON public.profiles;
+CREATE TRIGGER trg_prevent_role_self_escalation
+  BEFORE UPDATE ON public.profiles
+  FOR EACH ROW
+  EXECUTE FUNCTION public.prevent_role_self_escalation();
