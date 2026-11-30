@@ -24,6 +24,7 @@ export default function AvisoLegalPage() {
                             <li><strong>Titular:</strong> Iván González Ufano (autónomo)</li>
                             <li><strong>Nombre comercial:</strong> ConhdeHelena</li>
                             <li><strong>NIF:</strong> 45809360F</li>
+                            <li><strong>Sitio web:</strong> https://conhdehelena.es</li>
                             <li><strong>Actividad:</strong> Venta y personalización de artículos de regalo hechos a mano</li>
                             <li><strong>Domicilio:</strong> C/ Guadalhorce nº4, Bajo B, 41100 Coria del Río, Sevilla, España</li>
                             <li><strong>Email de contacto:</strong> hola@conhdehelena.es</li>
@@ -56,20 +57,23 @@ export default function AvisoLegalPage() {
                     </section>
 
                     <section className="space-y-3">
-                        <h2 className="font-serif text-2xl font-semibold text-foreground">5. Resolución de Litigios en Línea</h2>
+                        <h2 className="font-serif text-2xl font-semibold text-foreground">5. Resolución de Conflictos</h2>
                         <p>
-                            De conformidad con el Reglamento (UE) nº 524/2013, informamos de que la Comisión Europea facilita una plataforma de resolución de litigios en línea, disponible en{" "}
-                            <a href="https://ec.europa.eu/consumers/odr/" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2">
-                                https://ec.europa.eu/consumers/odr/
+                            Conforme a la normativa aplicable en materia de resolución alternativa de litigios en línea en materia de consumo, se informa de que los consumidores pueden acceder a información sobre vías de reclamación en el portal de la Comisión Europea (
+                            <a href="https://consumer-redress.ec.europa.eu/index_es" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2">
+                                consumer-redress.ec.europa.eu
                             </a>
-                            . El titular no está adherido a ninguna Junta Arbitral de Consumo ni a otro organismo de resolución alternativa de litigios.
+                            ). Asimismo, se hace constar que el titular no se encuentra adherido a ninguna Junta Arbitral de Consumo ni a entidades de resolución alternativa de litigios, salvo obligación legal expresa.
                         </p>
                     </section>
 
                     <section className="space-y-3">
                         <h2 className="font-serif text-2xl font-semibold text-foreground">6. Legislación Aplicable y Jurisdicción</h2>
                         <p>
-                            Para la resolución de todas las controversias o cuestiones relacionadas con el presente sitio web o de las actividades en él desarrolladas, será de aplicación la legislación española, a la que se someten expresamente las partes, siendo competentes para la resolución de todos los conflictos derivados o relacionados con su uso los Juzgados y Tribunales de Sevilla.
+                            Las relaciones entre el titular y los usuarios se regirán por la legislación española vigente.
+                        </p>
+                        <p>
+                            En caso de que el usuario ostente la condición de consumidor, cualquier controversia se someterá a los Juzgados y Tribunales correspondientes a su domicilio legal, de conformidad con la normativa de protección a los consumidores y usuarios (TRLGDCU). En caso de usuarios que actúen en calidad de profesionales o empresas, las partes se someten expresamente a los Juzgados y Tribunales de Sevilla, con renuncia a cualquier otro fuero que pudiera corresponderles.
                         </p>
                     </section>
                 </div>
