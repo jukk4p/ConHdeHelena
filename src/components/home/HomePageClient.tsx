@@ -61,7 +61,7 @@ export default function HomePageClient({ featuredProducts = [] }: { featuredProd
         if (DELIVERED_GALLERY.length < 2) return;
         const timer = setInterval(() => {
             setGalleryIndex((current) => (current + 1) % DELIVERED_GALLERY.length);
-        }, 6000);
+        }, 9000);
         return () => clearInterval(timer);
     }, [galleryIndex]);
 
