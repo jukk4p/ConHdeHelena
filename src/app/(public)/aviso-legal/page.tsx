@@ -23,7 +23,7 @@ export default function AvisoLegalPage() {
                         <ul className="list-disc pl-6 space-y-1">
                             <li><strong>Denominación Social:</strong> Iván González Ufano (Marca comercial: ConhdeHelena)</li>
                             <li><strong>NIF/CIF:</strong> 45809360F</li>
-                            <li><strong>Domicilio Social:</strong> Sevilla, España <span className="text-foreground/50 text-sm">[COMPLETAR DIRECCIÓN COMPLETA: Calle, número, CP, Sevilla]</span></li>
+                            <li><strong>Domicilio Social:</strong> C/ Guadalhorce nº4, Bajo B, 41100 Coria del Río, Sevilla, España</li>
                             <li><strong>Email de contacto:</strong> hola@conhdehelena.es</li>
                             <li><strong>Teléfono de contacto:</strong> +34 678 973 988</li>
                         </ul>

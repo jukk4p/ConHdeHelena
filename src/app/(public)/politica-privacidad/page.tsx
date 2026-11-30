@@ -22,7 +22,7 @@ export default function PoliticaPrivacidadPage() {
                         <h2 className="font-serif text-2xl font-semibold text-foreground">1. Responsable del Tratamiento</h2>
                         <ul className="list-disc pl-6 space-y-1">
                             <li><strong>Responsable:</strong> Iván González Ufano</li>
-                            <li><strong>Domicilio:</strong> Sevilla, España</li>
+                            <li><strong>Domicilio:</strong> C/ Guadalhorce nº4, Bajo B, 41100 Coria del Río, Sevilla, España</li>
                             <li><strong>Contacto:</strong> hola@conhdehelena.es</li>
                         </ul>
                     </section>
