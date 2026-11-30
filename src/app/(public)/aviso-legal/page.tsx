@@ -21,9 +21,11 @@ export default function AvisoLegalPage() {
                     <section className="space-y-3 mt-6">
                         <h2 className="font-serif text-2xl font-semibold text-foreground">1. Datos Identificativos</h2>
                         <ul className="list-disc pl-6 space-y-1">
-                            <li><strong>Denominación Social:</strong> Iván González Ufano (Marca comercial: ConhdeHelena)</li>
-                            <li><strong>NIF/CIF:</strong> 45809360F</li>
-                            <li><strong>Domicilio Social:</strong> C/ Guadalhorce nº4, Bajo B, 41100 Coria del Río, Sevilla, España</li>
+                            <li><strong>Titular:</strong> Iván González Ufano (autónomo)</li>
+                            <li><strong>Nombre comercial:</strong> ConhdeHelena</li>
+                            <li><strong>NIF:</strong> 45809360F</li>
+                            <li><strong>Actividad:</strong> Venta y personalización de artículos de regalo hechos a mano</li>
+                            <li><strong>Domicilio:</strong> C/ Guadalhorce nº4, Bajo B, 41100 Coria del Río, Sevilla, España</li>
                             <li><strong>Email de contacto:</strong> hola@conhdehelena.es</li>
                             <li><strong>Teléfono de contacto:</strong> +34 678 973 988</li>
                         </ul>
@@ -54,7 +56,18 @@ export default function AvisoLegalPage() {
                     </section>
 
                     <section className="space-y-3">
-                        <h2 className="font-serif text-2xl font-semibold text-foreground">5. Legislación Aplicable y Jurisdicción</h2>
+                        <h2 className="font-serif text-2xl font-semibold text-foreground">5. Resolución de Litigios en Línea</h2>
+                        <p>
+                            De conformidad con el Reglamento (UE) nº 524/2013, informamos de que la Comisión Europea facilita una plataforma de resolución de litigios en línea, disponible en{" "}
+                            <a href="https://ec.europa.eu/consumers/odr/" target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2">
+                                https://ec.europa.eu/consumers/odr/
+                            </a>
+                            . El titular no está adherido a ninguna Junta Arbitral de Consumo ni a otro organismo de resolución alternativa de litigios.
+                        </p>
+                    </section>
+
+                    <section className="space-y-3">
+                        <h2 className="font-serif text-2xl font-semibold text-foreground">6. Legislación Aplicable y Jurisdicción</h2>
                         <p>
                             Para la resolución de todas las controversias o cuestiones relacionadas con el presente sitio web o de las actividades en él desarrolladas, será de aplicación la legislación española, a la que se someten expresamente las partes, siendo competentes para la resolución de todos los conflictos derivados o relacionados con su uso los Juzgados y Tribunales de Sevilla.
                         </p>
