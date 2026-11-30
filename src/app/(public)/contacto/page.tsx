@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { Mail, Phone, MapPin, Send, ArrowRight, ChevronDown, CheckCircle2, Sparkles } from "lucide-react";
+import { Mail, Phone, MapPin, Send, ArrowRight, ChevronDown, CheckCircle2 } from "lucide-react";
 import { createClient } from "@/utils/supabase/client";
 import { useMotionValue, useTransform, useSpring } from "framer-motion";
 
@@ -87,8 +87,7 @@ export default function ContactoPage() {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.8 }}
                     >
-                        <div className="inline-flex items-center gap-2 bg-white/90 backdrop-blur-md px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase text-primary mb-6 border border-white/20 shadow-sm">
-                            <Sparkles className="w-3.5 h-3.5" />
+                        <div className="inline-flex items-center bg-white/90 backdrop-blur-md px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase text-primary mb-6 border border-white/20 shadow-sm">
                             <span>Atención Personalizada · Sevilla</span>
                         </div>
                         <h1 className="font-serif text-5xl md:text-7xl font-bold mb-6 drop-shadow-lg">
@@ -130,7 +129,7 @@ export default function ContactoPage() {
                                         </div>
                                         <div>
                                             <p className="text-xs font-bold text-foreground/70 uppercase tracking-widest">Teléfono</p>
-                                            <p className="text-xl text-foreground">+34 678 973 988</p>
+                                            <p className="text-xl text-foreground">+34 611 02 76 61</p>
                                         </div>
                                     </div>
                                     <div className="flex flex-col items-center lg:items-start space-y-2 lg:space-y-0 lg:flex-row lg:space-x-4">
@@ -192,7 +191,7 @@ export default function ContactoPage() {
 
                                     <motion.div style={{ transform: "translateZ(60px)" }}>
                                         <a
-                                            href="https://wa.me/34678973988?text=Hola%20Elena!%20Vengo%20de%20la%20web%20y%20me%20gustaría%20hablar%20sobre..."
+                                            href="https://wa.me/34611027661?text=Hola!%20Vengo%20de%20la%20web%20y%20me%20gustaría%20hablar%20sobre..."
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             className="inline-flex items-center gap-3 px-8 py-4 bg-primary text-white font-bold rounded-full hover:bg-primary-hover transition-all shadow-lg shadow-primary/20 relative z-10"
@@ -223,7 +222,7 @@ export default function ContactoPage() {
                                         <div className="space-y-2">
                                             <label htmlFor="name" className="block text-sm font-medium text-foreground/70 ml-2">Tu Nombre</label>
                                             <input
-                                                type="text" id="name" name="name" required autoComplete="name" placeholder="Elena Gómez"
+                                                type="text" id="name" name="name" required autoComplete="name" placeholder="María Gómez"
                                                 className="w-full px-5 py-4 bg-background border border-foreground/10 rounded-2xl focus:ring-2 focus:ring-primary focus:border-transparent transition-all outline-none text-foreground placeholder-foreground/30"
                                             />
                                         </div>

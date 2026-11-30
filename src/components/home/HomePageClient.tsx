@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 
 const HeroScene = dynamic(() => import("./HeroScene"), { ssr: false });
 
@@ -83,8 +83,7 @@ export default function HomePageClient({ featuredProducts = [] }: { featuredProd
                     transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
                     className="max-w-4xl space-y-8"
                 >
-                    <div className="inline-flex items-center space-x-2 bg-foreground/5 rounded-full px-4 py-1.5 border border-foreground/10 text-sm font-medium text-foreground mb-4">
-                        <Sparkles className="w-4 h-4 text-primary" />
+                    <div className="inline-flex items-center bg-foreground/5 rounded-full px-4 py-1.5 border border-foreground/10 text-sm font-medium text-foreground mb-4">
                         <span>Regalos únicos en Sevilla</span>
                     </div>
 

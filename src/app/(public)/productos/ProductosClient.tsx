@@ -4,7 +4,6 @@ import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { Sparkles } from "lucide-react";
 import CartButton from "@/components/shop/CartButton";
 
 interface Product {
@@ -55,8 +54,7 @@ export default function ProductosClient({ products = [] }: { products?: Product[
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.8 }}
                     >
-                        <div className="inline-flex items-center gap-2 bg-white/90 backdrop-blur-md px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase text-primary mb-6 border border-white/20 shadow-sm">
-                            <Sparkles className="w-3.5 h-3.5" />
+                        <div className="inline-flex items-center bg-white/90 backdrop-blur-md px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase text-primary mb-6 border border-white/20 shadow-sm">
                             <span>Taller de Artesanía · Sevilla</span>
                         </div>
                         <h1 className="font-serif text-5xl md:text-7xl font-bold mb-6 drop-shadow-lg">
