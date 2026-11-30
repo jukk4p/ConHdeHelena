@@ -114,7 +114,7 @@ export default function Navbar() {
                     </div>
 
                     {/* Mobile Menu Button */}
-                    <div className="md:hidden flex items-center gap-1 relative z-50">
+                    <div className="md:hidden flex items-center gap-3 relative z-50">
                         <CartTrigger />
                         <button
                             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
