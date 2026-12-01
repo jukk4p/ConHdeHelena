@@ -291,13 +291,13 @@ export default function HomePageClient({ featuredProducts = [] }: { featuredProd
                                 className="grid grid-cols-1 lg:grid-cols-5 gap-10 lg:gap-16 items-center"
                             >
                                 <div className="lg:col-span-3 flex justify-center">
-                                    <div className="relative w-full max-w-xl h-[22rem] sm:h-[28rem] lg:h-[32rem] rounded-[2rem] overflow-hidden shadow-xl bg-foreground/5">
+                                    <div className="relative w-full max-w-xl h-[22rem] sm:h-[28rem] lg:h-[32rem] rounded-[2rem] overflow-hidden shadow-xl bg-surface">
                                         <Image
                                             src={DELIVERED_GALLERY[galleryIndex].src}
                                             alt={DELIVERED_GALLERY[galleryIndex].alt}
                                             fill
                                             sizes="(max-width: 1024px) 100vw, 60vw"
-                                            className="object-cover"
+                                            className="object-contain"
                                         />
                                     </div>
                                 </div>
