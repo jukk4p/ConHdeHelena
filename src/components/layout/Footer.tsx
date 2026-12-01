@@ -8,7 +8,7 @@ import { COOKIE_PREFERENCES_EVENT } from "./CookieBanner";
 
 export default function Footer() {
     return (
-        <footer className="relative z-10 bg-surface overflow-hidden pt-24 pb-12 mt-20 border-t border-foreground/5">
+        <footer className="relative z-10 bg-surface overflow-hidden pt-24 pb-12 border-t border-foreground/5">
             {/* Decorative background gradients */}
             <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
             <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-primary/3 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
