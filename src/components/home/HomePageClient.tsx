@@ -67,21 +67,21 @@ export default function HomePageClient({ featuredProducts = [] }: { featuredProd
 
     return (
         <div ref={containerRef} className="relative w-full overflow-hidden">
-            {/* 3D Background */}
-            <div className="fixed inset-0 z-0 pointer-events-none">
-                <HeroScene />
-            </div>
-
             {/* Hero Section */}
             <motion.section
                 style={{ y: heroY, opacity: heroOpacity }}
                 className="relative z-10 min-h-[90vh] flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 text-center"
             >
+                {/* 3D Background (scoped to the hero section only) */}
+                <div className="absolute inset-0 z-0 pointer-events-none">
+                    <HeroScene />
+                </div>
+
                 <motion.div
                     initial={{ y: 30 }}
                     animate={{ y: 0 }}
                     transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-                    className="max-w-4xl space-y-8"
+                    className="relative z-10 max-w-4xl space-y-8"
                 >
                     <div className="inline-flex items-center bg-foreground/5 rounded-full px-4 py-1.5 border border-foreground/10 text-sm font-medium text-foreground mb-4">
                         <span>Regalos únicos en Sevilla</span>
@@ -291,14 +291,13 @@ export default function HomePageClient({ featuredProducts = [] }: { featuredProd
                                 className="grid grid-cols-1 lg:grid-cols-5 gap-10 lg:gap-16 items-center"
                             >
                                 <div className="lg:col-span-3 flex justify-center">
-                                    <div className="rounded-[2rem] overflow-hidden shadow-xl bg-foreground/5">
+                                    <div className="relative w-full max-w-xl h-[22rem] sm:h-[28rem] lg:h-[32rem] rounded-[2rem] overflow-hidden shadow-xl bg-foreground/5">
                                         <Image
                                             src={DELIVERED_GALLERY[galleryIndex].src}
                                             alt={DELIVERED_GALLERY[galleryIndex].alt}
-                                            width={DELIVERED_GALLERY[galleryIndex].width}
-                                            height={DELIVERED_GALLERY[galleryIndex].height}
+                                            fill
                                             sizes="(max-width: 1024px) 100vw, 60vw"
-                                            className="w-auto h-auto max-h-[32rem] max-w-full"
+                                            className="object-cover"
                                         />
                                     </div>
                                 </div>
@@ -353,8 +352,20 @@ export default function HomePageClient({ featuredProducts = [] }: { featuredProd
             )}
 
             {/* CTA Section */}
-            <section className="relative z-10 py-32 bg-foreground text-background">
-                <div className="max-w-7xl mx-auto px-4 text-center">
+            <motion.section
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-100px" }}
+                transition={{ duration: 0.8 }}
+                className="relative z-10 py-32 bg-foreground text-background overflow-hidden"
+            >
+                <span
+                    aria-hidden="true"
+                    className="pointer-events-none select-none absolute -top-16 right-0 font-serif italic text-background/[0.06] text-[280px] md:text-[420px] leading-none"
+                >
+                    &amp;
+                </span>
+                <div className="relative max-w-7xl mx-auto px-4 text-center">
                     <h2 className="font-serif text-4xl md:text-6xl font-bold mb-8">
                         Hagamos algo <span className="italic text-brand font-light">especial</span>
                     </h2>
@@ -363,12 +374,13 @@ export default function HomePageClient({ featuredProducts = [] }: { featuredProd
                     </p>
                     <Link
                         href="/contacto"
-                        className="inline-flex items-center bg-primary text-white px-10 py-5 rounded-full text-lg font-medium hover:bg-primary-hover transition-colors shadow-xl"
+                        className="group inline-flex items-center gap-2 bg-primary text-white px-10 py-5 rounded-full text-lg font-medium transition-all duration-300 hover:bg-primary-hover hover:-translate-y-0.5"
                     >
                         Cuéntanos tu idea
+                        <ArrowRight className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" />
                     </Link>
                 </div>
-            </section>
+            </motion.section>
         </div>
     );
 }

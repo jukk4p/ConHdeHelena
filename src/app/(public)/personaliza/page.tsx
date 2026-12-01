@@ -131,9 +131,15 @@ export default function PersonalizaPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-100px" }}
                 transition={{ duration: 0.8 }}
-                className="relative z-10 py-32 bg-foreground text-background"
+                className="relative z-10 py-32 bg-foreground text-background overflow-hidden"
             >
-                <div className="max-w-7xl mx-auto px-4 text-center">
+                <span
+                    aria-hidden="true"
+                    className="pointer-events-none select-none absolute -top-16 right-0 font-serif italic text-background/[0.06] text-[280px] md:text-[420px] leading-none"
+                >
+                    &amp;
+                </span>
+                <div className="relative max-w-7xl mx-auto px-4 text-center">
                     <h2 className="font-serif text-4xl md:text-6xl font-bold mb-8">
                         ¿Le ponemos <span className="italic text-brand font-light">nombre</span> a tu idea?
                     </h2>
@@ -142,9 +148,10 @@ export default function PersonalizaPage() {
                     </p>
                     <Link
                         href="/contacto"
-                        className="inline-flex items-center bg-primary text-white px-10 py-5 rounded-full text-lg font-medium hover:bg-primary-hover transition-colors shadow-xl"
+                        className="group inline-flex items-center gap-2 bg-primary text-white px-10 py-5 rounded-full text-lg font-medium transition-all duration-300 hover:bg-primary-hover hover:-translate-y-0.5"
                     >
                         Cuéntanos tu idea
+                        <ArrowRight className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" />
                     </Link>
                 </div>
             </motion.section>
