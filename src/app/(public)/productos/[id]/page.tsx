@@ -9,7 +9,7 @@ const FALLBACK_PRODUCTS = [
         id: "1",
         title: "Pack Nacimiento Básico",
         category: "Nacimiento",
-        price: "9€",
+        price: "Consultar precio",
         img: "Pack-nacimiento-basico.webp",
         image_url: "/images/assets/Pack-nacimiento-basico.webp",
         description: "Un pack de nacimiento tierno y artesanal para dar la bienvenida a los más pequeños. Incluye perchas de madera y un peine personalizados con el nombre del bebé, junto con una bolsita de tela a juego. Un recuerdo único hecho con cariño en nuestro taller."
@@ -18,7 +18,7 @@ const FALLBACK_PRODUCTS = [
         id: "2",
         title: "Pack Nacimiento Premium",
         category: "Nacimiento",
-        price: "12€",
+        price: "Consultar precio",
         img: "Pack-nacimiento-premium.webp",
         image_url: "/images/assets/Pack-nacimiento-premium.webp",
         description: "La versión más completa para celebrar un nacimiento inolvidable. Incluye perchas de madera con lazo, una bolsita de tela personalizada con el nombre del bebé y una caja guarda-cordón umbilical de madera. Materiales naturales y acabado artesanal de alta calidad."
@@ -27,7 +27,7 @@ const FALLBACK_PRODUCTS = [
         id: "3",
         title: "Bolas de Navidad",
         category: "Temporada",
-        price: "10€",
+        price: "Consultar precio",
         img: "Bolas-de-Navidad-personalizadas.webp",
         image_url: "/images/assets/Bolas-de-Navidad-personalizadas.webp",
         description: "Añade magia y personalización a tu árbol con estas hermosas bolas navideñas transparentes rellenas de nieve o purpurina. Personalizadas con los nombres de tus seres queridos para crear una decoración única."
@@ -112,7 +112,7 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
                 id: data.id,
                 title: data.name,
                 category: data.category,
-                price: Number(data.price) > 0 ? `${Number(data.price).toFixed(0)}€` : "Consultar precio",
+                price: "Consultar precio",
                 image_url: data.image_url,
                 description: data.description,
                 details: PRODUCT_DETAILS_LOOKUP[data.name] || DEFAULT_PRODUCT_DETAILS,

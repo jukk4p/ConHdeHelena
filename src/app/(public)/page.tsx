@@ -19,9 +19,9 @@ export const metadata: Metadata = {
 };
 
 const FALLBACK_FEATURED = [
-  { id: "1", title: "Pack Nacimiento Básico", price: "9€", image_url: "/images/assets/Pack-nacimiento-basico.webp" },
-  { id: "2", title: "Pack Nacimiento Premium", price: "12€", image_url: "/images/assets/Pack-nacimiento-premium.webp" },
-  { id: "3", title: "Bolas de Navidad", price: "10€", image_url: "/images/assets/Bolas-de-Navidad-personalizadas.webp" },
+  { id: "1", title: "Pack Nacimiento Básico", price: "Consultar precio", image_url: "/images/assets/Pack-nacimiento-basico.webp" },
+  { id: "2", title: "Pack Nacimiento Premium", price: "Consultar precio", image_url: "/images/assets/Pack-nacimiento-premium.webp" },
+  { id: "3", title: "Bolas de Navidad", price: "Consultar precio", image_url: "/images/assets/Bolas-de-Navidad-personalizadas.webp" },
 ];
 
 export default async function Home() {
@@ -42,7 +42,7 @@ export default async function Home() {
     ? data.map((p) => ({
         id: p.id,
         title: p.name,
-        price: Number(p.price) > 0 ? `${Number(p.price).toFixed(0)}€` : "Consultar precio",
+        price: "Consultar precio",
         image_url: p.image_url,
       }))
     : FALLBACK_FEATURED;

@@ -4,9 +4,9 @@ import ProductosClient from "./ProductosClient";
 export const revalidate = 60;
 
 const FALLBACK_PRODUCTS = [
-    { id: "1", title: "Pack Nacimiento Básico", category: "Nacimiento", price: "9€", img: "Pack-nacimiento-basico.webp", image_url: "/images/assets/Pack-nacimiento-basico.webp" },
-    { id: "2", title: "Pack Nacimiento Premium", category: "Nacimiento", price: "12€", img: "Pack-nacimiento-premium.webp", image_url: "/images/assets/Pack-nacimiento-premium.webp" },
-    { id: "3", title: "Bolas de Navidad", category: "Temporada", price: "10€", img: "Bolas-de-Navidad-personalizadas.webp", image_url: "/images/assets/Bolas-de-Navidad-personalizadas.webp" },
+    { id: "1", title: "Pack Nacimiento Básico", category: "Nacimiento", price: "Consultar precio", img: "Pack-nacimiento-basico.webp", image_url: "/images/assets/Pack-nacimiento-basico.webp" },
+    { id: "2", title: "Pack Nacimiento Premium", category: "Nacimiento", price: "Consultar precio", img: "Pack-nacimiento-premium.webp", image_url: "/images/assets/Pack-nacimiento-premium.webp" },
+    { id: "3", title: "Bolas de Navidad", category: "Temporada", price: "Consultar precio", img: "Bolas-de-Navidad-personalizadas.webp", image_url: "/images/assets/Bolas-de-Navidad-personalizadas.webp" },
     { id: "4", title: "Joyero de Viaje", category: "Especiales", price: "Consultar precio", img: "Joyero-de-viaje-personalizado.webp", image_url: "/images/assets/Joyero-de-viaje-personalizado.webp" },
     { id: "5", title: "Espejo Personalizado", category: "Eventos", price: "Consultar precio", img: "Espejo-personalizado-para-eventos.webp", image_url: "/images/assets/Espejo-personalizado-para-eventos.webp" },
 ];
@@ -29,7 +29,7 @@ export default async function ProductosPage() {
             id: p.id,
             title: p.name,
             category: p.category,
-            price: Number(p.price) > 0 ? `${Number(p.price).toFixed(0)}€` : "Consultar precio",
+            price: "Consultar precio",
             image_url: p.image_url,
         }))
         : FALLBACK_PRODUCTS;

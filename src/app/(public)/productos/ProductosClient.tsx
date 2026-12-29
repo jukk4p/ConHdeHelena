@@ -70,6 +70,12 @@ export default function ProductosClient({ products = [] }: { products?: Product[
             {/* Product Grid */}
             <section className="py-24">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div className="max-w-2xl mx-auto text-center mb-16">
+                        <p className="inline-flex items-center gap-2 text-sm font-medium text-primary bg-primary/5 border border-primary/10 rounded-full px-5 py-2.5">
+                            Estamos ampliando y actualizando nuestro catálogo — escríbenos y te damos el precio de tu pieza al momento.
+                        </p>
+                    </div>
+
                     {categories.length > 2 && (
                         <div className="flex flex-wrap items-center justify-center gap-3 mb-16">
                             {categories.map((category) => {
